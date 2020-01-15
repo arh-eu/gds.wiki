@@ -1,0 +1,1 @@
+The requests themselves should be specified here. The data body of a message is interpreted based on the `data_type` value in the [[Message Headers]].

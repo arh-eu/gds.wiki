@@ -1,3 +1,3 @@
-* [[Message Headers]]
-* [[Message Data]]
-* [[Global Status Codes for ACK messages]]
+* [[Home]]
+* [[Messages]]
+* [[SQL support and restrictions]]
