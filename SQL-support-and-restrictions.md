@@ -1,0 +1,1 @@
+wiki page for the SQL limitations
