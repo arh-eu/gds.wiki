@@ -20,7 +20,7 @@ The meaning and its alias is usually the same.
 |    406     | partial | Unexpected error | NOT_ACCEPTABLE | Unexpected error happened which makes serving the request impossible - like syntax error in the query. |
 |    408     | global | Timeout | TIMEOUT | The request could not be served because it exceeded the allowed time frame. |
 |    409     | partial | Version conflict | CONFLICT | Parts of the request could not be served because there was a version conflict. More information can be found in the data body part.  |
-|    412     | global | Request faiure | PRECONDITION_FAILED | The request could not be served because some parts failed, therefore the request is considered unsuccessful.  |
+|    412     | global | Request failure | PRECONDITION_FAILED | The request could not be served because some parts failed, therefore the request is considered unsuccessful.  |
 |    429     | global | Too many requests | TOO_MANY_REQUESTS | The GDS cannot accept the request because it would exceed its limits. |
 |    500     | global/partial | Internal error| INTERNAL_SERVER_ERROR | Unexpected, internal server error happened. More information about it can be read from the `global_exception` field.  |
 |    509     | global | Bandwidth limit exceeded | BANDWIDTH_LIMIT_EXCEEDED | The bandwidth was exceeded therefore the request could not be served.  |
