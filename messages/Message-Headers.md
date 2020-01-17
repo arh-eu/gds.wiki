@@ -1,6 +1,6 @@
 Headers have to contain a total of 10 fields to be accepted by the GDS. The first 4 fields are used for identification, the next 5 are for fragmented message description (sometimes messages can be too large in size to be sent in one part, in these cases the GDS can process _fragmented_ messages as well - similar to the logic by the TCP protocol in the transport layer of network communication models). The last value tells the data type of the request.
 
-The Header fields are all required, but their value _might be_ null. It's important that the header is structured as an _array_, not as a _map_. The followings are only named here so its easier to talk refer to them (ie. `username` instead of _first element of the array_).
+The Header fields are all _required_, but their value _might be_ null. It's important that the header is structured as an _array_, not as a _map_. The followings are only named here so its easier to refer to them (ie. `username` instead of _first element of the array_). This means, headers are represented as array objects in the MessagePack communication.
 
 The fields (in order) are:
 1. `username :: String` The username. Cannot be null.
@@ -44,7 +44,8 @@ The header can be represented by the following `JSON` object, where the fields m
     <last_fragment>,
     <offset>,
     <full_data_size>,
-    <data_type>
+    <data_type>*
 ]
 ```
 
+More about the data body can be read here: [[Message Data]].

@@ -1,4 +1,4 @@
-This page only describes the status codes. For full information about the ACK messages please visit this page: [[ACK Message format]].
+This page only describes the status codes. For full information about the ACK messages please visit this page: [[ACK Message Format]].
 
 ## Status Codes
 
