@@ -1,7 +1,6 @@
 * [[Home]]
   * [[Messages]]
     * [[Message Data]]
-      * [[Attachment]]
         * [[Attachment request]]
         * [[Attachment request ACK]]
         * [[Attachment response]]

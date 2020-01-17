@@ -54,8 +54,10 @@ Field descriptor structure:
 ```
 
 
+## Example 
 
-### Example 
+An example message body can be represented like this:
+
 
 ```js
 [

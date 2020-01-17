@@ -49,3 +49,21 @@ The header can be represented by the following `JSON` object, where the fields m
 ```
 
 More about the data body can be read here: [[Message Data]].
+
+
+## Example
+
+```js
+[
+    "user521",
+    "ABCD20200117091018364",
+    "15792492001657",
+    "15792492001657",
+    false,
+    null,
+    null,
+    null,
+    null,
+    0
+]
+```
