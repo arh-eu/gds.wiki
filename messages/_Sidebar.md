@@ -1,3 +1,5 @@
-* [[Message Headers]]
-* [[Message Data]]
-* [[Global Status Codes for ACK messages]]
+* [[Home]]
+  * [[Messages]]
+    * [[Message Headers]]
+    * [[Message Data]]
+    * [[Global Status Codes for ACK messages]]
