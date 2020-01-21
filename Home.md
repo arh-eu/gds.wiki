@@ -1,5 +1,14 @@
-## GDS Overview
+## What is it?
+
+GDS stands for _Globessey Data Server_ which provides virtually unlimmited storage capacity for traffic related records with georedundancy and load-balancing.
+
+## How do I communicate with it?
+
+If you want to use the system as a user, you can use its features by sending messages which are embedded into [MessagePack](https://github.com/msgpack) packages.
 
 If you want to read about what kind of messages can you send or receive, see [[Messages]].
 
-For Status codes check [[Global Status Codes for ACK messages]].
+## What protocol does the GDS use?
+
+You can communicate with the GDS via the [WebSocket](https://en.wikipedia.org/wiki/WebSocket) protocol.
+

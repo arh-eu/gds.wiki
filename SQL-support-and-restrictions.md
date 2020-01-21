@@ -1,1 +1,34 @@
-wiki page for the SQL limitations
+# Overview
+
+The supported operations can be seen a subset of the SQL99 standard - but there are some differences.
+
+The _keywords_ in these operations are _case-insensitive_, meaning that `SELECT * FROM table` and `select * from table` are equal.
+
+Our examples will use these keywords in uppercase, so it's easier to read and separate keywords from fields and values.
+
+## Literals
+String literals in the expressions should be specified with single quotes: `SELECT * FROM table WHERE field='value'`
+
+## Table names
+
+Table names can be written as plain text. However, in some case (like system-queries) users have to use table names with special characters, which means it would be illegal in the SQL standard. It can also be the case if the field or table name stands for a reserved keyword in the SQL.
+
+Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbers_ or underscore (`_`), it should be "escaped" in double quotes: `SELECT * FROM "@special-table-name"`
+
+## Arrays
+
+Arrays differ from the SQL standards - they are introduced by the `ARRAY` keyword (also case-insensitive).
+
+Users can specify arrays from different types - `ARRAY(true,false,true)`, or `ARRAY(99, 3, 23)` but values in the array should share the same type otherwise the array is illl-formed and is rejected by the parser. Therefore the following declaration is invalid: `ARRAY(true, 5, 'stringvalue')`.
+
+The only exception to this rule are _functions_ (see more here: [[Function support in SQL]]), as their return value is not resolved or decided at the parsing phase, therefore it cannot be decided if it would violate the types.
+ 
+## SELECT
+
+### Allowed opperations:
+  - `ALIASING`: you can use alias names for your columns, like: `SELECT field AS othername FROM table` so in your reply the header will contain `othername` instead of `field`.
+  - Function calls on fields: you can use the pre- or the user-defined functions on your fields: `SELECT system#toUpperCase(field) FROM table`.
+
+## INSERT
+
+## UPDATE
