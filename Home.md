@@ -4,7 +4,7 @@ GDS stands for _Globessey Data Server_ which provides virtually unlimmited stora
 
 ## How do I communicate with it?
 
-If you want to use the system as a user, you can use its features by sending messages which are embedded into [MessagePack](https://msgpack.org/) packages (there is also a [GitHub link](https://github.com/msgpack) for MessagePack).
+If you want to use the system as a user, you can use its features by sending messages which are embedded into [MessagePack](https://msgpack.org/) packages (they are also on [GitHub](https://github.com/msgpack)).
 
 If you want to read about what kind of messages can you send or receive, see [[Messages]].
 
