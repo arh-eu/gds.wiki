@@ -5,9 +5,17 @@ The GDS does not have full SQL support yet, you can read about it here: [[SQL su
 
 However, these requests have to be embedded into bigger packages as there is many additional information required.
 
+## Message compression
+
+Messages are sent via MessagePack (you can check their [GitHub](https://github.com/msgpack) or [official](https://messagepack.org) sites). This means, packages in the communication are "compressed" (_packed_) by the MessagePack protocol - meaning their size can be significantly smaller than pure `JSON` objects with the same content.
+
+Participants on the other have to "uncompress" (_unpack_) these messages to get their content.
+
+Our examples will never show the _"MessagePack-ed"_ versions - as these cannot be read easily - but the `JSON` representations.
+
 ## Message structure
 
-Messages are sent via [MessagePack](https://github.com/msgpack). Messages can be broke down to two big parts: _headers_ and _data_. Headers contain all information required to identify and process the requests properly, while the data contains the information itself.
+Messages can be broke down to two big parts: _headers_ and _data_. Headers contain all information required to identify and process the requests properly, while the data contains the information itself.
 
 Both the received and sent messages by the GDS are in these formats.
 
@@ -39,7 +47,4 @@ A complete, full message (describing a [[Query request]]) can be represented by 
         3600000
     ]
 ]
-
-
-
 ```
