@@ -1,4 +1,4 @@
-Once you have specified your header and filled in the required info, the only thing left to to is to create your data body (usually reffered as _Message Data_).
+Once you have specified your header and filled in the required info, the only thing left to to is to create your data body (usually referred as _Message Data_).
 
 The Message Data can represented as a `JSON` object as well; just like how we represented our header.
 

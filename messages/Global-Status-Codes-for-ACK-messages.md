@@ -22,6 +22,6 @@ The meaning and its alias is usually the same.
 |     409     |          partial  |      Version conflict    | Parts of the request could not be served because there was a version conflict. More information can be found in the data body part. Alias: `CONFLICT` |
 |     412     |          global   |      Request failure     | The request could not be served because some parts failed, therefore the request is considered unsuccessful. Alias: `PRECONDITION_FAILED` |
 |     429     |          global   |      Too many requests   | The GDS cannot accept the request because it would exceed its limits. Alias: `TOO_MANY_REQUESTS` |
-|     500     |  lobal / partial  |    Internal server error | Unexpected, internal server error happened. More information about it can be read from the `global_exception` field. Alias: `INTERNAL_SERVER_ERROR` |
+|     500     |  local / partial  |    Internal server error | Unexpected, internal server error happened. More information about it can be read from the `global_exception` field. Alias: `INTERNAL_SERVER_ERROR` |
 |     509     |          global   | Bandwidth limit exceeded | The bandwidth was exceeded therefore the request could not be served. Alias: `BANDWIDTH_LIMIT_EXCEEDED` |
 |     510     |          global   | Could not update records | The update was unsuccessful. Alias: `NOT_EXTENDED` |

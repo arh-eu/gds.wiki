@@ -19,15 +19,17 @@ Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbe
 
 Arrays differ from the SQL standards - they are introduced by the `ARRAY` keyword (also case-insensitive).
 
-Users can specify arrays from different types - `ARRAY(true,false,true)`, or `ARRAY(99, 3, 23)` but values in the array should share the same type otherwise the array is illl-formed and is rejected by the parser. Therefore the following declaration is invalid: `ARRAY(true, 5, 'stringvalue')`.
+Users can specify arrays from different types - `ARRAY(true,false,true)`, or `ARRAY(99, 3, 23)` but values in the array should share the same type otherwise the array is ill-formed and is rejected by the parser. Therefore the following declaration is invalid: `ARRAY(true, 5, 'string_value')`.
 
 The only exception to this rule are _functions_ (see more here: [[Function support in SQL]]), as their return value is not resolved or decided at the parsing phase, therefore it cannot be decided if it would violate the types.
  
 ## SELECT
 
-### Allowed opperations:
-  - `ALIASING`: you can use alias names for your columns, like: `SELECT field AS othername FROM table` so in your reply the header will contain `othername` instead of `field`.
+### Allowed operations:
+  - `ALIASING`: you can use alias names for your columns, like: `SELECT field AS other_name FROM table` so in your reply the header will contain `other_name` instead of `field`.
   - Function calls on fields: you can use the pre- or the user-defined functions on your fields: `SELECT system#toUpperCase(field) FROM table`.
+
+### Not allow
 
 ## INSERT
 

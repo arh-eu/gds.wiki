@@ -1,6 +1,6 @@
 ## What is it?
 
-GDS stands for _Globessey Data Server_ which provides scalable storage capacity for traffic related records with georedundancy and load-balancing. The limitations are set by the underlying storage and hardware - not by the GDS.
+GDS stands for _Globessey Data Server_ which provides scalable storage capacity for traffic related records with geo-redundancy and load-balancing. The limitations are set by the underlying storage and hardware - not by the GDS.
 
 ## How do I communicate with it?
 

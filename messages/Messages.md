@@ -1,6 +1,6 @@
 ## What syntax do I have to use?
 
-The interface users can use to communicate with the GDS is mostly based on the `SQL` syntax and ruleset.
+The interface users can use to communicate with the GDS is mostly based on the `SQL` syntax and rule set.
 The GDS does not have full SQL support yet, you can read about it here: [[SQL support and restrictions]].
 
 However, these requests have to be embedded into bigger packages as there is many additional information required.
@@ -9,7 +9,7 @@ However, these requests have to be embedded into bigger packages as there is man
 
 Messages are sent via MessagePack (you can check their [GitHub](https://github.com/msgpack) or [official](https://messagepack.org) sites). This means, packages in the communication are "compressed" (_packed_) by the MessagePack protocol - meaning their size can be significantly smaller than pure `JSON` objects with the same content.
 
-Participants on the other have to "uncompress" (_unpack_) these messages to get their content.
+Participants on the other have to "decompress" (_unpack_) these messages to get their content.
 
 Our examples will never show the _"MessagePack-ed"_ versions - as these cannot be read easily - but the `JSON` representations.
 
