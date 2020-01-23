@@ -1,6 +1,6 @@
 # Overview
 
-The supported operations can be seen a subset of the SQL99 standard - but there are some differences.
+The supported operations can be seen as a narrow subset of the `SQL99` standard - but there are some differences.
 
 The _keywords_ in these operations are _case-insensitive_, meaning that `SELECT * FROM table` and `select * from table` are equal.
 
@@ -13,7 +13,7 @@ String literals in the expressions should be specified with single quotes: `SELE
 
 Table names can be written as plain text. However, in some case (like system-queries) users have to use table names with special characters, which means it would be illegal in the SQL standard. It can also be the case if the field or table name stands for a reserved keyword in the SQL.
 
-Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbers_ or underscore (`_`), it should be "escaped" in double quotes: `SELECT * FROM "@special-table-name"`
+Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbers_ or underscore (`_`), it should be "escaped" in double quotes: `SELECT * FROM "@special-table-name"`.
 
 ## Arrays
 
@@ -25,12 +25,36 @@ The only exception to this rule are _functions_ (see more here: [[Function suppo
  
 ## SELECT
 
-### Allowed operations:
+### Allowed operations
   - `ALIASING`: you can use alias names for your columns, like: `SELECT field AS other_name FROM table` so in your reply the header will contain `other_name` instead of `field`.
   - Function calls on fields: you can use the pre- or the user-defined functions on your fields: `SELECT system#toUpperCase(field) FROM table`.
 
-### Not allow
+### Not allowed operations
+ - `DISTINCT` queries.
+ - Aggregating functions. `min(..)`, `max(..)`, `avg(..)`, `sum(..)` and `count(..)` are all prohibited. (Function calls on fields _are_ allowed - like `system#min(field1, field2)`).
+ - `GROUP BY` on fields.
+
+
+## FROM
+
+### Not allowed operations
+
+- Nested `SELECT` statements.
+- Querying from multiple tables.
+- Aliasing on table names.
+- `JOIN` expressions.
+- `UNION` expressions.
+
+## WHERE
+
+### Not allowed operations
+ - `BETWEEN` statement - these should be flipped to `>=` and `<=` relations.
+ - function calls on fields in the conditions (support for these is already on its way).
 
 ## INSERT
 
-## UPDATE
+### Allowed operations
+ - Multi-insert operations.
+
+### Not allowed operations
+ - `INSERT` without specifying the columns.
