@@ -4,9 +4,9 @@ GDS stands for _Globessey Data Server_ which provides scalable storage capacity 
 
 ## How do I communicate with it?
 
-If you want to use the system as a user, you can use its features by sending messages which are embedded into [MessagePack](https://msgpack.org/) packages (they are also on [GitHub](https://github.com/msgpack)).
+If you want to use the system as a user, you can use its features by sending messages which are embedded into [MessagePack](https://msgpack.org/) packages (they are also on [GitHub](https://github.com/msgpack)). See the [[Specification]] for more details.
 
-If you want to read about what kind of messages can you send or receive, see [[Messages]].
+We also provide [[Libraries]] in some languages, so you may not need to implement it. 
 
 ## What protocol does the GDS use?
 
