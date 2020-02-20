@@ -1,6 +1,0 @@
-* [[Home]]
-  * [[Messages]]
-    * [[Message Data]]
-        * [[Query request]]
-        * [[Query request ACK]]
-        * [[Next Query Page request]]
