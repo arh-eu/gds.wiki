@@ -1,6 +1,6 @@
 ## Specification
 
-To see the messages structures and what fields you have to pack, go to the [[Specification]] section.
+To see the messages structures and what fields you have to pack and unpack, go to the [[Specification]] section.
 
 ## Libraries
 
