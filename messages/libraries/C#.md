@@ -6,6 +6,8 @@ The library is distributed via [NuGet](https://www.nuget.org/packages/gds-messag
 
 The source code of this library can also available [here](https://github.com/arh-eu/gds/tree/master/src/examples/messages/c%23/messages).
 
+(The library was made by [this](https://github.com/neuecc/MessagePack-CSharp) messagepack c# implementation)
+
 ## Examples
 
 ### Create the Message object
