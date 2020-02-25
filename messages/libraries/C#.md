@@ -4,7 +4,7 @@ The library is distributed via [NuGet](https://www.nuget.org/packages/gds-messag
 
 `Install-Package gds-messages`
 
-The source code of this library can also be available [here](https://github.com/arh-eu/gds/tree/master/src/examples/messages/c%23/messages).
+The source code of this library can also available [here](https://github.com/arh-eu/gds/tree/master/src/examples/messages/c%23/messages).
 
 ## Examples
 
