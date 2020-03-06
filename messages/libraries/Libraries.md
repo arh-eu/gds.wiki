@@ -1,1 +1,1 @@
-With the messages libraries you can easily create the message objects and you don't have to implement it at low level. Also the libraries contains the websocket implementation to send messages to a GDS instance.
+With the messages libraries you can easily create the message objects and you don't have to implement it at low level. Also the libraries contains websocket implementations to send messages to a GDS instance.
