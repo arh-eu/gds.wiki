@@ -15,6 +15,7 @@ $connectionInfo = new \App\Gds\ConnectionInfo(
         "ws://user@127.0.0.1:8080/gate",
         \App\Gds\Message\FragmentationInfo::noFragmentation(),
         true,
+        0x01000000,
         false,
         null,
         null);
