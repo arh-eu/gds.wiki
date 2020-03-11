@@ -26,4 +26,4 @@ Nothing else is necessary!
 ## How do I install MessagePack?
 
 This depends on what language you want to use. You can install/use it by `maven` for your `Java` code, set it up via `pip` if you are choosing `Python`, and if your choice is `C#`, it is available through `NuGet`.
-For the full list of supported languages check out the [official](https://msgpack.org/) site of MessagePack for more information and install guide(s).
+For the full list of supported languages check out the [official](https://msgpack.org/) site of MessagePack for more information and install guide(s). For our libraries see the [[Libraries]] section.
