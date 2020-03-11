@@ -3,4 +3,6 @@
 	* [[Specification]]
 		* [[Message Headers]]
 		* [[Message Data]]
+			* [[Attachment]]
+			* [[Query]]
 		* [[Global Status Codes for ACK messages]]
