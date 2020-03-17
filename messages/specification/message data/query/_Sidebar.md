@@ -1,8 +1,0 @@
-* [[Home]]
-  * [[Messages]]
-	  * [[Libraries]]
-		* [[Message Data]]
-			* [[Query]]
-				* [[Query request]]
-				* [[Query request ACK]]
-				* [[Next Query Page request]]

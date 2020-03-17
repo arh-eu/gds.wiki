@@ -1,3 +1,38 @@
+Once you have specified your header and filled in the required info, the only thing left to to is to create your data body (usually referred as _Message Data_).
+
+The Message Data can represented as a `JSON` object as well; just like how we represented our header.
+
+Every Message Data has a different layout, based on the type of the request - therefore there is no general "base template" to fill in.
+
+However, ACK messages are all similar, so they can be described generally - read about that here: [[ACK Message Format]].
+
+## Query request
+
+Query requests are used as the main "I want to `SELECT` records!" messages.
+
+The data is an array, made up from 3 _or_ 5 elements.
+
+1. `select_string :: String` the select string in SQL format. Value cannot be `null`. Limitations can be found here: [[SQL support and restrictions]].
+2. `consistency :: String` consistency type. More about this here: [[Consistency types]].
+3. `timeout :: Long` timeout of the query in milliseconds as a `long` value. If there is no reply within this time, the reply is not needed anymore. Cannot be `null`.
+4. `query_page_size :: Integer (optional)`: Size of a page in the result. If given, value cannot be null.
+5. `query_page_type :: Integer (optional)`: Type of the query. If `query_page_size` was given, this value must be set as well and the value cannot be `null`.
+
+
+The data can be represented as the following: (`*` means _required_, `**` means _optional_, but if given, all fields with `**` must be there.)
+
+```js
+[
+    "<select_string>"*,
+    "<consistency>"*,
+    <timeout>*,
+    <query_page_size>**,
+    <query_page_type>**
+]
+```
+
+## Query Request ACK
+
 Responses for [[Query request]]s or [[Next Query Page request]]s are given in these messages.
 
 As this is an `ACK` type of message, its base structure follows the [[ACK Message Format]]. Therefore only the structure of the `ack_data` field is specified here.

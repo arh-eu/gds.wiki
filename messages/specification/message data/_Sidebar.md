@@ -1,6 +1,0 @@
-* [[Home]]
-  * [[Messages]]
-	* [[Specification]]
-		* [[Message Data]]
-			* [[Attachment]]
-			* [[Query]]
