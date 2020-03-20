@@ -1,5 +1,5 @@
 With the messages libraries you can easily create the message objects and you don't have to implement it at low level. Also the libraries contains websocket implementations to send messages to a GDS instance.
 
 Libraries are available in the following languages:
-* [[C#]]
-* [[php]]
+* [C#](https://github.com/arh-eu/gds-csharp-messages)
+* [php](https://github.com/arh-eu/gds-php-messages)
