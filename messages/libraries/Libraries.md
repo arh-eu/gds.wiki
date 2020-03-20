@@ -3,3 +3,4 @@ With the messages libraries you can easily create the message objects and you do
 Libraries are available in the following languages:
 * [C#](https://github.com/arh-eu/gds-csharp-messages)
 * [php](https://github.com/arh-eu/gds-php-messages)
+* [java](https://github.com/arh-eu/gds-java-messages)
