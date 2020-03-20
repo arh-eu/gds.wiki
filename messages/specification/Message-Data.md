@@ -127,7 +127,7 @@ _For the general structure of acknowledgement messages, see: [[ACK Message Forma
 The ack data object is as follows:
 
 ```js
-[
+[//response ack data block to operations
     [//a response for an operation
         201 / 202 / 304 / 403 / 406 / 409 / 500 *, //status
         "notification", //notification
@@ -163,34 +163,36 @@ The ack data object is as follows:
 
 Where:
 
-The ACK data block is a block (response ack data block to operations), each item of which is a response block to an operation. 
+The ACK data block is an array (response ack data block to operations), each item of which is a response array to an operation. 
 The operation can be standard or multi insert, update, etc.
 A response belongs to each operation, corresponding to its position in the Operations string block (the result is in the first place if the related operation is in the first place in the Operations string block). 
 In case of multiple insert, it is possible that some sub-operations are successful and others aren’t (eg. already exists). 
 In this case, the status contains the strongest error code, and the results of each sub-operation are located in the sub-results block, in the same order as they were in INSERT.
-The structure of the response block for one operation:
+
+The structure of the response array for one operation:
+
 - Status (int, cannot be null): The status of the operation. In case of multi insert, it contains the strongest error code. If an operation could not be executed because an error occured on a previous level, then it will get the status 412 (PRECONDITION FAILED) and the notification „Job has not been executed due to previous error”. The possible field descriptors and returning record values content for the statuses below:
 	- 201 (Created with insert, Created)
 	- 202 (Successful update execution, Accepted)
 	- 304 (The record already exists)
 - Notification (string, nullable): The description of the error in case of one. If an operation could not be executed because an error occured on a previous level, then it will get the status 412 (PRECONDITION FAILED) and the notification „Job has not been executed due to previous error”. It can be an empty string, or its value can be null, but cannot be omitted.
-- Field descriptors (block, cannot be null): It only has items if the requester demanded a response with specifying the RETURNING clause (there is always a response in case of MERGE), otherwise it is an empty block. It contains further blocks, the items of which describe a field according to the Message field descriptors (name, type, content) subsection:
+- Field descriptors (array, cannot be null): It only has items if the requester demanded a response with specifying the RETURNING clause (there is always a response in case of MERGE), otherwise it is an empty array. It contains further arrays, the items of which describe a field according to [[Message field descriptors]]:
 	- Fieldname (string, cannot be null): The name of the field.
-	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: Message field descriptors (name, type, content).
+	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [[Message field descriptors]].
 	- MimeType (string, cannot be null): mime/type (string): a free textual mime/type descriptor. If the mime/type is not set, an empty string is present.
-- Sub-results (block, cannot be null): contains the results of each sub-operation. Only contains multiple items in case of multi insert, because every other operation (standard INSERT, UPDATE, etc.) consists of only one sub-operation, which is the operation itself. So it always has at least one item. Each item in this block is a another block containing the description of the sub-operation’s result:
+- Sub-results (array, cannot be null): contains the results of each sub-operation. Only contains multiple items in case of multi insert, because every other operation (standard INSERT, UPDATE, etc.) consists of only one sub-operation, which is the operation itself. So it always has at least one item. Each item in this array is a another array containing the description of the sub-operation’s result:
 	- sub-status (int, cannot be null): The status code of the sub-operation. Other than multi insert, it is identical to the value of Status.
 	- id (string, nullable): The unique identifier of the record. In case of unsuccessful execution, its value is null.
 	- table_name (string, nullable): The name of the table in case of successful execution, otherwise its value is null.
 	- created (boolean, nullable): Specifies whether the record was created at database level during the operation. True in case of successful INSERT, and always false in case of UPDATE. If the execution has failed, its value is null.
 	- version (long, nullable): The version number of the record. It also can be null in case of successful execution, but it is always null in case of failure.
-	- returning record values (block, cannot be null): The block containing the results requested in the RETURNING clause. There are results only in case of operation status 201 or 202, if the conditions are as described in the RETURNING rules section. The items are represented with the MessagePack data type corresponding to the field type and not as a string (eg. int type field content as int), according to the Message field descriptors (name, type, content) chapter. The field value can be NULL.
+	- returning record values (array, cannot be null): The array containing the results requested in the RETURNING clause. There are results only in case of operation status 201 or 202, if the conditions are as described in the RETURNING rules section. The items are represented with the MessagePack data type corresponding to the field type and not as a string (eg. int type field content as int), according to [[Message field descriptors]]. The field value can be NULL.
 
-Accordingly, the response block to an operation within the response ack data block to operations always contains 4 items. Possible cases:
-- It contains the status, the notification and the sub-results block, but the field descriptors and the returning record values block are empty because the status indicates failure or there is no RETURNING clause.
-- In addition to status, notification and sub-results, the field descriptor and the records block also have content if the status value is 201 or 202 and the requester demands a response with specifying the RETURNING clause.
+Accordingly, 'a response for an operation' within the 'response ack data block to operations' always contains 4 items. Possible cases:
+- It contains the status, the notification and the sub-results array, but the field descriptors and the returning record values array are empty because the status indicates failure or there is no RETURNING clause.
+- In addition to status, notification and sub-results, the field descriptor and the records array also have content if the status value is 201 or 202 and the requester demands a response with specifying the RETURNING clause.
 
-The structure contains well-separated types regarding operation results. The notification, the field descriptors, and the returning record values can optionally be omitted, but cannot be present as NULL values, only as empty strings - "" - or as empty blocks - [] - if we wish to assign them as placeholders. If the field descriptors is empty, then returning record values is also empty because the field names are required for the result.
+The structure contains well-separated types regarding operation results. The notification, the field descriptors, and the returning record values can optionally be omitted, but cannot be present as NULL values, only as empty strings - "" - or as empty arrays - [] - if we wish to assign them as placeholders. If the field descriptors is empty, then returning record values is also empty because the field names are required for the result.
 In case of attachments, the GDS never sends results (returning record values)!
 
 ## Attachment Reqest [Data Type 4]
@@ -268,7 +270,7 @@ The data part in case of a 200 response:
 	<remained wait in millis>* //registered remained wait time
 ]
 ```
-`*` means _required_
+`*` _means required, cannot be null_
 
 Where:
 
@@ -336,7 +338,7 @@ The format of the response message’s data part is the following:
 	}*
 ]
 ```
-`*` means _required_
+`*` _means required, cannot be null_
 
 Where:
 
@@ -427,8 +429,7 @@ The format of the message’s data part is the following:
 ]
 
 ```
-
-`*` _Labels the required fields whose value cannot be null. However, the data packet must include all items, even those that can have null values._
+`*` _means required, cannot be null_
 
 Where:
 
@@ -439,6 +440,11 @@ Where:
 	- MimeType (string, cannot be null): a free textual mime/type descriptor. Its value can be an empty string.
 - Records (block, cannot be null): List of the records, there is only one such block in the data structure. Within this block, each block contains field values of a record (these blocks cannot be null either). In the records, the field values are in the same order as the field names in the field descriptors. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter. The field content can be NULL.
 - Returning options (map, cannot be null): Reserved for later development, it is not used in the current version (an empty map should be used). An optional clause that specifies which records (based on index numbers) should the client return after the operation, with the requested fields. The key of the map item (integer) is the index number, the value is a block containing the field names (string, cannot be null) of the values to be returned. If there is no such clause, the map is empty.
+
+## Event Document ACK [Data Type 9]
+
+_For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
+
 
 ## Appendix
 

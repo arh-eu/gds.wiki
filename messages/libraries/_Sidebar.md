@@ -1,5 +1,3 @@
 * [[Home]]
   * [[Messages]]
 	* [[Libraries]]
-		* [[C#]]
-		* [[php]]
