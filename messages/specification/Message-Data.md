@@ -6,6 +6,22 @@ Every Message Data has a different layout, based on the type of the request - th
 
 However, ACK messages are all similar, so they can be described generally - read about that here: [[ACK Message Format]].
 
+There are 12 types of message data types:
+
+- [[Start Connection [Data Type 0]]]
+- [[Start Connection ACK [Data Type 1]]]
+- [[Event [Data Type 2]]]
+- [[Event ACK [Data Type 3]]]
+- [[Attachment Request [Data Type 4]]]
+- [[Attachment Request ACK [Data Type 5]]]
+- [[Attachment Response [Data Type 6]]]
+- [[Attachment Response ACK [Data Type 7]]
+- [[Event Document [Data Type 8]]]
+- [[Event Document ACK [Data Type 9]]]
+- [[Query Request [Data Type 10]]]
+- [[Query Request ACK [Data Type 11]]]
+- [[Next Query Page [Data Type 12]]]
+
 ## Start Connection [Data Type 0]
 
 The message is for initiating connection.
@@ -445,6 +461,191 @@ Where:
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
+```js
+[* //response ack data block to operations
+	[* //result – the response to the returning (referred to in the request)
+		status_code *, //sub-status code (integer) 201 / 202 / 304 / 403 / 406 / 409 / 500
+		"notification", //notification
+		{* //return values, not used currently, always an empty map!
+			"fieldname_1" : fieldvalue_1,
+			"fieldname_2" : fieldvalue_2,
+			...
+			"fieldname_n" : fieldvalue_n
+		}
+	],
+	...
+	[ //the response to the returning (referred to in the request)
+		...
+	]
+]
+```
+`*` _means required, cannot be null_
+
+Where:
+
+- Response ack data block to operations (array). An array item has the following format:
+	o	(array, cannot be null):
+	 - status_code (int, cannot be null): Sub-status code. Possible values:
+		- 201 (Created with insert, Created)
+		- 202 (Successful update execution, Accepted)
+		- 304 (The record already exists)
+		- 403, 406, 409, 500 (Process error code)
+	- notification (string , nullable): Can be null or an empty string, but cannot be omitted.
+	- return values (map , cannot be null): Reserved for future developments, it is not used in the current version (an empty map should be used). It is the response to the request in map structure, where the key is the field name (string, cannot be null), the value is the field content. If there is no return value, the map is empty. The field contents are represented with the MessagePack type corresponding to the field type and not as a string (ie. int type field content as int), according to the [[Message field descriptors]]. The field content can be NULL.
+
+The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
+
+## Query Reqest [10]
+
+Query requests are used as the main "I want to `SELECT` records!" messages.
+
+The data is an array, made up from 3 _or_ 5 elements.
+
+```js
+[
+	"<SELECT string blokk>"*, //A SELECT műveletek sql utasításként
+	"<Konzisztencia típus>"*,
+	Timeout*,
+	QueryPageSize**,
+	QueryType**,
+]
+```
+`*` _means required, cannot be null_
+
+`**` _indicates fields that cannot be null but may be missing, and if one is specified, all must be present._
+
+
+Where:
+
+- SELECT string block (string, cannot be null): It can contain one SELECT operation with SQL syntax, supplemented with SELECT, FROM, WHERE and ORDER BY caluses (the latter two are optional). It is a restriction that it can only refer to one table, thus JOIN is not supported. Likewise, GROUP BY cannot be used. The following clauses are supported:
+	- SELECT: field name or * can be used. Format: SELECT { field name [,field name [...]] | * }
+	- FROM: only one table can be added. Format: FROM { table name }
+	- WHERE: condition. Format: WHERE { condition }
+	- ORDER BY: sort order. Format: ORDER BY { field name [ASC|DESC] [,field name [ASC|DESC] [...]] }
+	- LIMIT: limitation of the number of the result. Format: LIMIT { record number }
+- Consistency type (string, cannot be null): The consistency type used for the query. For consistency types, see: Consistency types.
+- Timeout (long, cannot be null): The timeout value in milliseconds specified by the user. If it doesn’t receive a response from the GDS within this time, then it does not need the response anymore. Further attributes:
+	- For the value 0, it uses the timeout of the GDS system.
+	- The upper limit of the timeout is the timeout value specified in the GDS system. If the user specifies a greater value, the GDS’s timeout will be used.
+- QueryPageSize (int, hiányozhat, de ha szerepel, akkor nem lehet null értékű): A lapméretet határozza meg, ami az egy lapban visszakapott rekordok száma. A PageSize lehetséges értékei:
+	- <ha hiányzik az elem>: Lásd alább, a -1 értéknél leírtakat.
+	- -1: Egy lap legfeljebb 300 rekordot tartalmaz. Ha a Store konfiguráció ennél kisebb lapméretet határoz meg, akkor annyi rekordot fog szolgáltatni (pl ha a Store konfigurációs érték 100, akkor 100 rekordot ad vissza egy lapban). A Store konfiguráció lapméretének meghatározására a Táblák lekérdezése fejezetben leírt parancs szolgál, az értéket a max_query_page_size szolgáltatja.
+	- 0: A store konfigurációban meghatározott lapméretet használja (ami legfeljebb 10 000 rekord lehet). A Store konfiguráció lapméretének meghatározására a Táblák lekérdezése fejezetben leírt parancs szolgál, az értéket a max_query_page_size szolgáltatja.
+	- \> 0: Az egy lapban visszaadott rekordok számát a hívó határozza meg. FONTOS! A Store konfigurációban megadott lapméretnél többet nem lehet lekérdezni, mert ez esetben a GDS BAD_REQUEST hibakóddal és „The QueryPageSize field cannot exceed the StoreConfig's maximal value (current: <a híváskor megadott érték>, maximal: <Store konfigurációs érték>)!” hibáleírással tér vissza. A Store konfiguráció lapméretének meghatározása a Store konfiguráción belül, a Lekérdezési limit fejezetben található (Store konfigurációs lapméret = queryLimitSizeUser / requestSizeGet). Fontos, hogy a rekordok száma 10 000-nél nem lehet több még akkor sem, ha a fenti képlet alapján ennél többet is vissza tudna adni.
+- QueryType (int, ha a QueryPageSize hiányzik akkor ez sem szerepelhet, illetve, ha a QueryPageSize szerepel, akkor ennek is kötelezően szerepelnie kell és nem lehet null): A lekérdezési módot határozza meg, melynek leírása ebben a fejezetben, lejjebb taláható: Lekérdezési módok.
+	- <ha hiányzik az elem>: PAGE típusú lekérdezés.
+	- 0: PAGE típusú lekérdezés.
+	- 1: SCROLL típusú lekérdezés.
+
+## Query Request ACK [11]
+
+_For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
+
+```js
+[//response ack data block to operations
+    <number of hits in this page>*,
+    <number of filtered hits>*,
+    <there are more pages true/false>*,
+    [*//query context descriptor
+        <for its structure, see: [[Query Context descriptor]]>
+    ],
+    [*//field descriptors
+         ["fieldname_1", "fieldtype_1", "mimetype_1"],
+         ["fieldname_2", "fieldtype_2", "mimetype_2"],
+        ...
+         ["fieldname_n", "fieldtype_n", "mimetype_n"]
+    ],
+    [* //record hits
+        [
+            fieldvalue_1,
+            fieldvalue_2,
+            ...
+            fieldvalue_n
+        ],
+        [],
+        ...
+        []
+    ]
+]
+```
+`*` _means required, cannot be null_
+
+Where:
+
+- Number of hits in this page (long, cannot be null): This many hits have been returned in this page. The value is identical to the number of items in the record hits block.
+- Number of filtered hits (long, cannot be null): This many records have been filtered from the original result by the lists. The explanation can be found below.
+- „There are more pages” (boolean, cannot be null): Its value is true if the result has not fitted into this page, meaning that there are more records. The additional pages can be queried with the Data Type: 12, „get next query page” data message.
+- Query context descriptor (block, cannot be null): Query status descriptor for querying the next pages. If the result has not fitted into this page, the additional pages can be queried with the Data Type: 12, „get next query page” data message. Other GDS Nodes can only continue the query if this descriptor is included in the request. For its description, see: Query Context descriptor. When querying master data, this block is empty.
+- The description of result fields (block, cannot be null): It contains further blocks, the items of which describe a field according to the Message field descriptors (name, type, content) subsection:
+	- Fieldname (string, cannot be null): The name of the field.
+	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: Message field descriptors (name, type, content).
+	- MimeType (string, cannot be null): a free textual mime/type descriptor. If the mime/type is not set, an empty string is present.
+- Record hits (block, cannot be null): The field values of the query result in the sort order. If there is no hit, the block is empty. Within the block, the first embedded block describes the first record, the second embedded block describes the second record and so on. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter. SELECT rights (RIGHTS) and rules (RULES) (and lists) can further filter the query result.
+
+### Query Context descriptor
+
+The task of the query context descriptor is to describe the actual status of a scrolled query. Any GDS Node is able to continue the query based on the data it includes (not just the one that started it).
+Its format:
+
+```js
+[//query context descriptor
+    "<scroll id>"*,
+    "<the base query>"*,
+    <the number of returned hits so far>*,
+    <the start time of the query>*,
+    "<consistency type>"*,
+    "<the bucket id of the last record sent in the page>"*,
+    [*//the descriptor of the GDS Node serving the request
+        "<cluster name>",
+        "<GDS Node name>"
+    ],
+    [*//the field values (included in the sorting condition) of the last record sent in the page
+        fieldvalue_x,
+        ...
+        fieldvalue_y
+    ],
+    [//the GDS has not sent data from these partitions yet
+        "<partition_name_1>",
+        "<partition_name_2>",
+        ...
+        "<partition_name_n>"
+    ]
+]
+```
+`*` _means required, cannot be null_
+
+Where:
+
+- Scroll id (string): Uniquely identifies the query within the entire system. If a GDS Node receives the query context descriptor that has provided the result of the previous page, it can continue the query only using the scroll id (this is the optimal operation since the data in the previous query does not have to be retrieved again).
+- The base query (string): The original SELECT query sent by the user. The GDS rechecks SELECT rights and rules (and lists) on this.
+- The number of returned hits so far (long): This many records have been forwarded yet to the requester client.
+- The start time of the query (long): A millisecond based epoch timestamp which is important at NONE consistency.
+- Consistency type (string): For the description, see: Consistency types.
+- Bucket id (string): The bucket id of the last record sent in the page.
+- The descriptor of the GDS Node serving the request (block): It has two items, which are the cluster name (string) and the GDS Node name (string) respectively.
+- The field values (included in the sorting condition) of the last record sent in the page (block): Contains the field values, the order of which corresponds to the field order within the ORDER BY clause. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter.
+- The GDS has not sent data from these partitions yet (block): The list of partitions in a block, where the type of the items within the block is string. The partitions that are not listed here are no longer to be queried (or were not needed to be queried in the first place). This data is important if the GDS no longer has the scroll id, for which it stores the remainder of the previous query in the cache. Of course, the GDS also retains (in addition to what partitions it has not yet received from) the identifiers of the specific partitions from which it has to read data and add this to the cache. Partitions from which data need to be read by the GDS (if it has the scroll id) constitute a subgroup of the partitions that it has not yet received data from. This information is sent by the GDS in context data. If it has no items, it is an empty block.
+
+## Next Query Page [12]
+
+If the query results contains multiple pages, the client must use this package to query the next page.
+
+```js
+[
+	[//query context descriptor
+		<for its structure, see: [[Query Context descriptor]]>
+	]*,
+	Timeout*
+]
+```
+`*` _means required, cannot be null_
+
+Where:
+
+- Query context descriptor: For its description, see: [[Query Context descriptor]]
+- Timeout (long): A felhasználó által meghatározott időtúllépési érték ezredmásodpercben. Ha ezen időn belül nem kap választ a GDS-től, akkor már nem tart igényt a válaszra. További jellemzők:
+	- 0 érték esetén a GDS rendszer időtúllépési értékét használja.
+	- A timeout érték felső korlátja a GDS rendszerben meghatározott időtúllépési érték. Ha a felhasználó attól nagyobb értéket ad meg, akkor a GDS időtúllépés lesz érvényben.
 
 ## Appendix
 
