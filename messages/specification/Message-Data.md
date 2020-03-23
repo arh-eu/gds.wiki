@@ -499,12 +499,12 @@ The structure contains well-separated types regarding an operation result. Filli
 
 Query requests are used as the main "I want to `SELECT` records!" messages.
 
-The data is an array, made up from 3 _or_ 5 elements.
+The data is an array, made up from 3 _or_ 5 elements:
 
 ```js
 [
-	"<SELECT string blokk>"*, //A SELECT műveletek sql utasításként
-	"<Konzisztencia típus>"*,
+	"<SELECT string block>"*, //SELECT operations as SQL statements
+	"<Consistency type>"*,
 	Timeout*,
 	QueryPageSize**,
 	QueryType**,
