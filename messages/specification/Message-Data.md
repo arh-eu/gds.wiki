@@ -547,7 +547,7 @@ _For the general structure of acknowledgement messages, see: [[ACK Message Forma
     <number of filtered hits>*,
     <there are more pages true/false>*,
     [*//query context descriptor
-        <for its structure, see: [[Query Context descriptor]]>
+        <for its structure, see: [Query Context descriptor](#Query-context-descriptor)>
     ],
     [*//field descriptors
          ["fieldname_1", "fieldtype_1", "mimetype_1"],
@@ -575,7 +575,7 @@ Where:
 - Number of hits in this page (long, cannot be null): This many hits have been returned in this page. The value is identical to the number of items in the record hits block.
 - Number of filtered hits (long, cannot be null): This many records have been filtered from the original result by the lists. The explanation can be found below.
 - „There are more pages” (boolean, cannot be null): Its value is true if the result has not fitted into this page, meaning that there are more records. The additional pages can be queried with the Data Type: 12, „get next query page” data message.
-- Query context descriptor (block, cannot be null): Query status descriptor for querying the next pages. If the result has not fitted into this page, the additional pages can be queried with the Data Type: 12, „get next query page” data message. Other GDS Nodes can only continue the query if this descriptor is included in the request. For its description, see: Query Context descriptor. When querying master data, this block is empty.
+- Query context descriptor (block, cannot be null): Query status descriptor for querying the next pages. If the result has not fitted into this page, the additional pages can be queried with the Data Type: 12, „get next query page” data message. Other GDS Nodes can only continue the query if this descriptor is included in the request. For its description, see: [Query Context descriptor](#Query-context-descriptor). When querying master data, this block is empty.
 - The description of result fields (block, cannot be null): It contains further blocks, the items of which describe a field according to the [Message field descriptors](#Message-field-descriptors):
 	- Fieldname (string, cannot be null): The name of the field.
 	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [Message field descriptors](#Message-field-descriptors).
@@ -633,7 +633,7 @@ If the query results contains multiple pages, the client must use this package t
 ```js
 [
 	[//query context descriptor
-		<for its structure, see: [[Query Context descriptor]]>
+		<for its structure, see: [Query Context descriptor](#Query-context-descriptor)>
 	]*,
 	Timeout*
 ]
