@@ -633,7 +633,7 @@ If the query results contains multiple pages, the client must use this package t
 ```js
 [
 	[//query context descriptor
-		<for its structure, see: [Query Context descriptor](#Query-context-descriptor)>
+		
 	]*,
 	Timeout*
 ]
@@ -642,7 +642,7 @@ If the query results contains multiple pages, the client must use this package t
 
 Where:
 
-- Query context descriptor: For its description, see: [[Query Context descriptor]]
+- Query context descriptor: For its description, see: [Query Context descriptor](#Query-context-descriptor).
 - Timeout (long): A felhasználó által meghatározott időtúllépési érték ezredmásodpercben. Ha ezen időn belül nem kap választ a GDS-től, akkor már nem tart igényt a válaszra. További jellemzők:
 	- 0 érték esetén a GDS rendszer időtúllépési értékét használja.
 	- A timeout érték felső korlátja a GDS rendszerben meghatározott időtúllépési érték. Ha a felhasználó attól nagyobb értéket ad meg, akkor a GDS időtúllépés lesz érvényben.
