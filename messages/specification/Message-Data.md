@@ -677,8 +677,6 @@ For block type data, there is no direct distinction between the field type of th
 | "LONG_ARRAY"    | array            | ARRAY	             | LONG 	        |
 | "STRING_MAP"*	  | map              | MAP	                 | -	 	        |
 
-_The types marked with *, such as BINARY and STRING_MAP, are not handled by the GDS in the current version. The BINARY type is only used by the attachment tables, and the STRING_MAP type is only used by the DQS when querying system data._
-
 ## Consistency types
 
 The values should be treated case sensitive.
