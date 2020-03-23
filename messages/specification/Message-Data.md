@@ -9,7 +9,7 @@ However, ACK messages are all similar, so they can be described generally - read
 There are 12 types of message data types:
 
 - [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
-- [Start Connection ACK - Data Type 0](#Start-Connection-ACK---Data-Type-0)
+- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1)
 - [Event - Data Type 2](#Event---Data-Type-2)
 - [Event - Data Type 3](#Event-ACK---Data-Type-3)
 - [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
@@ -211,7 +211,7 @@ Accordingly, 'a response for an operation' within the 'response ack data block t
 The structure contains well-separated types regarding operation results. The notification, the field descriptors, and the returning record values can optionally be omitted, but cannot be present as NULL values, only as empty strings - "" - or as empty arrays - [] - if we wish to assign them as placeholders. If the field descriptors is empty, then returning record values is also empty because the field names are required for the result.
 In case of attachments, the GDS never sends results (returning record values)!
 
-## Attachment Reqest - Data Type 4
+## Attachment Request - Data Type 4
 
 The message is for requesting an attachment which is mainly about querying a binary content.
 
@@ -495,7 +495,7 @@ Where:
 
 The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
 
-## Query Reqest - Data Type 10
+## Query Request - Data Type 10
 
 Query requests are used as the main "I want to `SELECT` records!" messages.
 
@@ -523,19 +523,19 @@ Where:
 	- WHERE: condition. Format: WHERE { condition }
 	- ORDER BY: sort order. Format: ORDER BY { field name [ASC|DESC] [,field name [ASC|DESC] [...]] }
 	- LIMIT: limitation of the number of the result. Format: LIMIT { record number }
-- Consistency type (string, cannot be null): The consistency type used for the query. For consistency types, see: Consistency types.
+- Consistency type (string, cannot be null): The consistency type used for the query. For consistency types, see [Consistency types](#Consistency-types)
 - Timeout (long, cannot be null): The timeout value in milliseconds specified by the user. If it doesn’t receive a response from the GDS within this time, then it does not need the response anymore. Further attributes:
 	- For the value 0, it uses the timeout of the GDS system.
 	- The upper limit of the timeout is the timeout value specified in the GDS system. If the user specifies a greater value, the GDS’s timeout will be used.
-- QueryPageSize (int, hiányozhat, de ha szerepel, akkor nem lehet null értékű): A lapméretet határozza meg, ami az egy lapban visszakapott rekordok száma. A PageSize lehetséges értékei:
-	- <ha hiányzik az elem>: Lásd alább, a -1 értéknél leírtakat.
-	- -1: Egy lap legfeljebb 300 rekordot tartalmaz. Ha a Store konfiguráció ennél kisebb lapméretet határoz meg, akkor annyi rekordot fog szolgáltatni (pl ha a Store konfigurációs érték 100, akkor 100 rekordot ad vissza egy lapban). A Store konfiguráció lapméretének meghatározására a Táblák lekérdezése fejezetben leírt parancs szolgál, az értéket a max_query_page_size szolgáltatja.
-	- 0: A store konfigurációban meghatározott lapméretet használja (ami legfeljebb 10 000 rekord lehet). A Store konfiguráció lapméretének meghatározására a Táblák lekérdezése fejezetben leírt parancs szolgál, az értéket a max_query_page_size szolgáltatja.
-	- \> 0: Az egy lapban visszaadott rekordok számát a hívó határozza meg. FONTOS! A Store konfigurációban megadott lapméretnél többet nem lehet lekérdezni, mert ez esetben a GDS BAD_REQUEST hibakóddal és „The QueryPageSize field cannot exceed the StoreConfig's maximal value (current: <a híváskor megadott érték>, maximal: <Store konfigurációs érték>)!” hibáleírással tér vissza. A Store konfiguráció lapméretének meghatározása a Store konfiguráción belül, a Lekérdezési limit fejezetben található (Store konfigurációs lapméret = queryLimitSizeUser / requestSizeGet). Fontos, hogy a rekordok száma 10 000-nél nem lehet több még akkor sem, ha a fenti képlet alapján ennél többet is vissza tudna adni.
-- QueryType (int, ha a QueryPageSize hiányzik akkor ez sem szerepelhet, illetve, ha a QueryPageSize szerepel, akkor ennek is kötelezően szerepelnie kell és nem lehet null): A lekérdezési módot határozza meg, melynek leírása ebben a fejezetben, lejjebb taláható: Lekérdezési módok.
-	- <ha hiányzik az elem>: PAGE típusú lekérdezés.
-	- 0: PAGE típusú lekérdezés.
-	- 1: SCROLL típusú lekérdezés.
+- QueryPageSize (int, optional, but if present, it cannot be null): Specifies the page size, which is the number of records returned per page. Possible values ​​for PageSize:
+	- \<if not present>: See below for -1.
+	- -1: A page contains up to 300 records. If the Store configuration specifies a smaller page size, it will produce as many records (for example, if the Store configuration value is 100, it returns 100 records in one page).
+	- 0: uses the page size specified in the store configuration (up to 10 000 records).
+	- \> 0: The number of records returned per page is determined by the caller. NOTE! Cannot query more than the page size specified in the Store configuration because this will return GDS with the BAD_REQUEST error code and the „The QueryPageSize field cannot exceed the StoreConfig's maximal value (current: \<the value specified at the time of the call>, maximal: \<Store configuration value>)!” error description.
+- QueryType (int, if QueryPageSize is missing then it cannot be present, or if QueryPageSize is present it is and cannot be null): Specifies the query mode.
+	- \<if not present>: PAGE type query.
+	- 0: PAGE type query.
+	- 1: SCROLL type query.
 
 ## Query Request ACK - Data Type 11
 
@@ -643,9 +643,9 @@ If the query results contains multiple pages, the client must use this package t
 Where:
 
 - Query context descriptor: For its description, see: [Query Context descriptor](#Query-context-descriptor).
-- Timeout (long): A felhasználó által meghatározott időtúllépési érték ezredmásodpercben. Ha ezen időn belül nem kap választ a GDS-től, akkor már nem tart igényt a válaszra. További jellemzők:
-	- 0 érték esetén a GDS rendszer időtúllépési értékét használja.
-	- A timeout érték felső korlátja a GDS rendszerben meghatározott időtúllépési érték. Ha a felhasználó attól nagyobb értéket ad meg, akkor a GDS időtúllépés lesz érvényben.
+- Timeout (long): User-defined timeout value in milliseconds. If the client does not receive a response from GDS within this time, it will no longer require a response. Furthermore:
+	- For value 0, use the GDS system timeout value.
+	- The upper limit of the timeout value is the timeout value defined in the GDS system. If the user specifies a higher value, then the GDS timeout will take effect.
 
 ## Message field descriptors
 
@@ -679,3 +679,11 @@ For block type data, there is no direct distinction between the field type of th
 | "STRING_MAP"*	  | map              | MAP	                 | -	 	        |
 
 _The types marked with *, such as BINARY and STRING_MAP, are not handled by the GDS in the current version. The BINARY type is only used by the attachment tables, and the STRING_MAP type is only used by the DQS when querying system data._
+
+## Consistency types
+
+The values should be treated case sensitive.
+
+- „PAGE”: Absolute consistency (one page consistency). Returns the result specified by the condition without any restrictions, but the result set must fit into one page (ie. it is an error when the result does not fit into one page).
+- „PAGES”: Consistent result over time (through pages). After the first successful result, if it is not possible to return all the results in a single page, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+- „NONE”: Non-consistent query, duplicate records (none) may occur. If the result does not fit into a single page, an error message will be included in the response. After the first successful result, if it is not possible to return all the results in a single page, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
