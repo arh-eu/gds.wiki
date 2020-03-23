@@ -293,7 +293,7 @@ Where:
 - status (int, cannot be null): The sub-type belonging to the global status.
 - result (map, cannot be null): The description of the result.
 	- requestids (string, cannot be null): Contains the request message identifier(s).
-		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s request ([Attachment Request](#Attachment-Request---Data-Type-4).
+		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s request [Attachment Request](#Attachment-Request---Data-Type-4).
 		- GDS -> client direction*: Always present and not null. It contains all request identifiers with which the client requested the attachment.
 	- ownertable (string): The table name of the event record that owns the attachment.
 		- Client -> GDS direction*: Required and cannot be null.
@@ -302,7 +302,7 @@ Where:
 		- Client -> GDS direction*: Required and cannot be null.
 		- GDS -> client direction*: Always present in the message, even when the client has not demanded it.
 	- ownerids (string block): The identifier(s) of the event(s) owning the attachment.
-		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s attachment request ([Attachment Request](#Attachment-Request---Data-Type-4).
+		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s attachment request [Attachment Request](#Attachment-Request---Data-Type-4).
 		- GDS -> client direction*: Always present and not null. It always has at least one item, which is the ownerid of the request that has triggered the acknowledgement. 
 		It may only have more items if the client has already asked for the same attachment with different ownerids.
 	- meta (string): The meta descriptor of the attachment in JSON form. Note: it may contain the mime/type regarding the attachment.
