@@ -9,18 +9,18 @@ However, ACK messages are all similar, so they can be described generally - read
 There are 12 types of message data types:
 
 - [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
-- [Start Connection ACK [Data Type 1]](#[Start-Connection-ACK-[Data-Type-1]])
-- [Event [Data Type 2]](#[Event-[Data-Type-2]])
-- [Event ACK [Data Type 3]](#[Event-ACK-[Data-Type-3]])
-- [Attachment Request [Data Type 4]](#[Attachment-Request-[Data-Type-4]])
-- [Attachment Request ACK [Data Type 5]](#[Attachment-Request-ACK-[Data-Type-5]])
-- [Attachment Response [Data Type 6]](#[Attachment-Response-[Data-Type-6]])
-- [Attachment Response ACK [Data Type 7]](#[Attachment-Response-ACK-[Data-Type-7]])
-- [Event Document [Data Type 8]](#[Event-Document-[Data-Type-8]])
-- [Event Document ACK [Data Type 9]](#[Event-Document-ACK-[Data-Type-9]])
-- [Query Request [Data Type 10]](#[Query-Request-[Data-Type-10]])
-- [Query Request ACK [Data Type 11]](#[Query-Request-ACK-[Data-Type-11]])
-- [Next Query Page [Data Type 12]](#[Next-Query-Page-[Data-Type-12]])
+- [Start Connection ACK - Data Type 0](#Start-Connection-ACK---Data-Type-0)
+- [Event - Data Type 2](#Event---Data-Type-2)
+- [Event - Data Type 3](#Event-ACK---Data-Type-3)
+- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
+- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5)
+- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6)
+- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7)
+- [Event Document - Data Type 8](#Event-Document---Data-Type-8)
+- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9)
+- [Query Request - Data Type 10](#Query-Request---Data-Type-10)
+- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11)
+- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12)
 
 ## Start Connection - Data Type 0
 
@@ -55,7 +55,7 @@ Where:
 - reservedFields (array, nullable): Reserved fields, which is currently contain one element which is the password field. The array is skippable, or it can be null. If the array is present, the first element (password) cannot skippable, but can be null.
 
 
-## Start Connection ACK [Data Type 1]
+## Start Connection ACK - Data Type 1
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -89,7 +89,7 @@ Where:
 	- 6: A message arrived that could not have been sent by that user. For example, users that accept the response only on the same connection cannot send event messages.
 - The value (string, cannot be null) of the map item: The description of the error in English.
 
-## Event [Data Type 2]
+## Event - Data Type 2
 
 The message is used to store or modify events.
 
@@ -136,7 +136,7 @@ Where:
 			- Value (boolean, cannot be null): Determines whether the adminlog should be written. For attachment operations, adminlog writing is not possible.
 
 
-## Event ACK [Data Type 3]
+## Event ACK - Data Type 3
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -211,7 +211,7 @@ Accordingly, 'a response for an operation' within the 'response ack data block t
 The structure contains well-separated types regarding operation results. The notification, the field descriptors, and the returning record values can optionally be omitted, but cannot be present as NULL values, only as empty strings - "" - or as empty arrays - [] - if we wish to assign them as placeholders. If the field descriptors is empty, then returning record values is also empty because the field names are required for the result.
 In case of attachments, the GDS never sends results (returning record values)!
 
-## Attachment Reqest [Data Type 4]
+## Attachment Reqest - Data Type 4
 
 The message is for requesting an attachment which is mainly about querying a binary content.
 
@@ -264,7 +264,7 @@ WHERE id = ’ATID201811071434257890’ and ownerid = ’EVNT201811020039071890�
 FOR UPDATE WAIT 86400
 ```
 
-## Attachment Request ACK [Data Type 5]
+## Attachment Request ACK - Data Type 5
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -333,7 +333,7 @@ Where:
 		- Client -> GDS direction*: Not interpreted, but the key must be included in the message as a placeholder. Since it is not interpreted, its value can be null.
 		- GDS -> client direction*: Required in the message. If the response also contains the attachment, its value is 0 because there is no waiting time, the attachment was served immediately. Its value is null if the waiting time cannot be determined. If the attachment is not included in the response, it specifies how many milliseconds are left of the obtainment time of the attachment taking the request type group into account.
 
-## Attachment Response [Data Type 6]
+## Attachment Response - Data Type 6
 
 The message is an incoming response from a client, or the GDS’s response to a client’s request.
 A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Response ACK](##Attachment Response ACK [Data Type 5]) data response (to a GDS attachment request) indicating that it will send the attachment later.
@@ -384,7 +384,7 @@ Where:
 		- Client -> GDS direction*: Required and cannot be null, but can be an empty block.
 		- GDS -> Client direction: Only included in the message if the client has demanded it in the request. If included, it cannot be null.
 
-## Attachment Response ACK [Data Type 7]
+## Attachment Response ACK - Data Type 7
 
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
@@ -417,7 +417,7 @@ Where:
 		- Client -> GDS direction*: Required and cannot be null.
 		- GDS -> client direction: only included in the message if the client has demanded it in the request. If included, it cannot be null.
 
-## Event Document [Data Type 8]
+## Event Document - Data Type 8
 
 The format of the message’s data part is the following:
 
@@ -457,7 +457,7 @@ Where:
 - Records (block, cannot be null): List of the records, there is only one such block in the data structure. Within this block, each block contains field values of a record (these blocks cannot be null either). In the records, the field values are in the same order as the field names in the field descriptors. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors). The field content can be NULL.
 - Returning options (map, cannot be null): Reserved for later development, it is not used in the current version (an empty map should be used). An optional clause that specifies which records (based on index numbers) should the client return after the operation, with the requested fields. The key of the map item (integer) is the index number, the value is a block containing the field names (string, cannot be null) of the values to be returned. If there is no such clause, the map is empty.
 
-## Event Document ACK [Data Type 9]
+## Event Document ACK - Data Type 9
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -495,7 +495,7 @@ Where:
 
 The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
 
-## Query Reqest [10]
+## Query Reqest - Data Type 10
 
 Query requests are used as the main "I want to `SELECT` records!" messages.
 
@@ -537,7 +537,7 @@ Where:
 	- 0: PAGE típusú lekérdezés.
 	- 1: SCROLL típusú lekérdezés.
 
-## Query Request ACK [11]
+## Query Request ACK - Data Type 11
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -626,7 +626,7 @@ Where:
 - The field values (included in the sorting condition) of the last record sent in the page (block): Contains the field values, the order of which corresponds to the field order within the ORDER BY clause. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors).
 - The GDS has not sent data from these partitions yet (block): The list of partitions in a block, where the type of the items within the block is string. The partitions that are not listed here are no longer to be queried (or were not needed to be queried in the first place). This data is important if the GDS no longer has the scroll id, for which it stores the remainder of the previous query in the cache. Of course, the GDS also retains (in addition to what partitions it has not yet received from) the identifiers of the specific partitions from which it has to read data and add this to the cache. Partitions from which data need to be read by the GDS (if it has the scroll id) constitute a subgroup of the partitions that it has not yet received data from. This information is sent by the GDS in context data. If it has no items, it is an empty block.
 
-## Next Query Page [12]
+## Next Query Page - Data Type 12
 
 If the query results contains multiple pages, the client must use this package to query the next page.
 
