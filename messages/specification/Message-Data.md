@@ -8,19 +8,19 @@ However, ACK messages are all similar, so they can be described generally - read
 
 There are 12 types of message data types:
 
-- [[Start Connection [Data Type 0]]]
-- [[Start Connection ACK [Data Type 1]]]
-- [[Event [Data Type 2]]]
-- [[Event ACK [Data Type 3]]]
-- [[Attachment Request [Data Type 4]]]
-- [[Attachment Request ACK [Data Type 5]]]
-- [[Attachment Response [Data Type 6]]]
-- [[Attachment Response ACK [Data Type 7]]
-- [[Event Document [Data Type 8]]]
-- [[Event Document ACK [Data Type 9]]]
-- [[Query Request [Data Type 10]]]
-- [[Query Request ACK [Data Type 11]]]
-- [[Next Query Page [Data Type 12]]]
+- [Start Connection [Data Type 0]](#Start-Connection-[Data-Type-0])
+- [Start Connection ACK [Data Type 1]](#[Start-Connection-ACK-[Data-Type-1]])
+- [Event [Data Type 2]](#[Event-[Data-Type-2]])
+- [Event ACK [Data Type 3]](#[Event-ACK-[Data-Type-3]])
+- [Attachment Request [Data Type 4]](#[Attachment-Request-[Data-Type-4]])
+- [Attachment Request ACK [Data Type 5]](#[Attachment-Request-ACK-[Data-Type-5]])
+- [Attachment Response [Data Type 6]](#[Attachment-Response-[Data-Type-6]])
+- [Attachment Response ACK [Data Type 7]](#[Attachment-Response-ACK-[Data-Type-7]])
+- [Event Document [Data Type 8]](#[Event-Document-[Data-Type-8]])
+- [Event Document ACK [Data Type 9]](#[Event-Document-ACK-[Data-Type-9]])
+- [Query Request [Data Type 10]](#[Query-Request-[Data-Type-10]])
+- [Query Request ACK [Data Type 11]](#[Query-Request-ACK-[Data-Type-11]])
+- [Next Query Page [Data Type 12]](#[Next-Query-Page-[Data-Type-12]])
 
 ## Start Connection [Data Type 0]
 
@@ -192,9 +192,9 @@ The structure of the response array for one operation:
 	- 202 (Successful update execution, Accepted)
 	- 304 (The record already exists)
 - Notification (string, nullable): The description of the error in case of one. If an operation could not be executed because an error occured on a previous level, then it will get the status 412 (PRECONDITION FAILED) and the notification „Job has not been executed due to previous error”. It can be an empty string, or its value can be null, but cannot be omitted.
-- Field descriptors (array, cannot be null): It only has items if the requester demanded a response with specifying the RETURNING clause (there is always a response in case of MERGE), otherwise it is an empty array. It contains further arrays, the items of which describe a field according to [[Message field descriptors]]:
+- Field descriptors (array, cannot be null): It only has items if the requester demanded a response with specifying the RETURNING clause (there is always a response in case of MERGE), otherwise it is an empty array. It contains further arrays, the items of which describe a field according to [Message field descriptors](#Message-field-descriptors):
 	- Fieldname (string, cannot be null): The name of the field.
-	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [[Message field descriptors]].
+	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [Message field descriptors](#Message-field-descriptors).
 	- MimeType (string, cannot be null): mime/type (string): a free textual mime/type descriptor. If the mime/type is not set, an empty string is present.
 - Sub-results (array, cannot be null): contains the results of each sub-operation. Only contains multiple items in case of multi insert, because every other operation (standard INSERT, UPDATE, etc.) consists of only one sub-operation, which is the operation itself. So it always has at least one item. Each item in this array is a another array containing the description of the sub-operation’s result:
 	- sub-status (int, cannot be null): The status code of the sub-operation. Other than multi insert, it is identical to the value of Status.
@@ -202,7 +202,7 @@ The structure of the response array for one operation:
 	- table_name (string, nullable): The name of the table in case of successful execution, otherwise its value is null.
 	- created (boolean, nullable): Specifies whether the record was created at database level during the operation. True in case of successful INSERT, and always false in case of UPDATE. If the execution has failed, its value is null.
 	- version (long, nullable): The version number of the record. It also can be null in case of successful execution, but it is always null in case of failure.
-	- returning record values (array, cannot be null): The array containing the results requested in the RETURNING clause. There are results only in case of operation status 201 or 202, if the conditions are as described in the RETURNING rules section. The items are represented with the MessagePack data type corresponding to the field type and not as a string (eg. int type field content as int), according to [[Message field descriptors]]. The field value can be NULL.
+	- returning record values (array, cannot be null): The array containing the results requested in the RETURNING clause. There are results only in case of operation status 201 or 202, if the conditions are as described in the RETURNING rules section. The items are represented with the MessagePack data type corresponding to the field type and not as a string (eg. int type field content as int), according to [Message field descriptors](#Message-field-descriptors). The field value can be NULL.
 
 Accordingly, 'a response for an operation' within the 'response ack data block to operations' always contains 4 items. Possible cases:
 - It contains the status, the notification and the sub-results array, but the field descriptors and the returning record values array are empty because the status indicates failure or there is no RETURNING clause.
@@ -450,11 +450,11 @@ The format of the message’s data part is the following:
 Where:
 
 - Table name (string, cannot be null): the name of the table.
-- Field descriptors (block, cannot be null): Only one such field can be present in the data structure. It contains further blocks, the items of which describe a field according to the Message field descriptors (name, type, content) subsection. The unique identifier field will always be sent, even if no fields could be sent according to user’s OUTPUT rule(s).
+- Field descriptors (block, cannot be null): Only one such field can be present in the data structure. It contains further blocks, the items of which describe a field according to the [Message field descriptors](#Message-field-descriptors). The unique identifier field will always be sent, even if no fields could be sent according to user’s OUTPUT rule(s).
 	- Fieldname (string, cannot be null): The name of the field.
-	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: Message field descriptors (name, type, content). The id field should be represented with the special ID type.
+	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [Message field descriptors](#Message-field-descriptors). The id field should be represented with the special ID type.
 	- MimeType (string, cannot be null): a free textual mime/type descriptor. Its value can be an empty string.
-- Records (block, cannot be null): List of the records, there is only one such block in the data structure. Within this block, each block contains field values of a record (these blocks cannot be null either). In the records, the field values are in the same order as the field names in the field descriptors. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter. The field content can be NULL.
+- Records (block, cannot be null): List of the records, there is only one such block in the data structure. Within this block, each block contains field values of a record (these blocks cannot be null either). In the records, the field values are in the same order as the field names in the field descriptors. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors). The field content can be NULL.
 - Returning options (map, cannot be null): Reserved for later development, it is not used in the current version (an empty map should be used). An optional clause that specifies which records (based on index numbers) should the client return after the operation, with the requested fields. The key of the map item (integer) is the index number, the value is a block containing the field names (string, cannot be null) of the values to be returned. If there is no such clause, the map is empty.
 
 ## Event Document ACK [Data Type 9]
@@ -491,7 +491,7 @@ Where:
 		- 304 (The record already exists)
 		- 403, 406, 409, 500 (Process error code)
 	- notification (string , nullable): Can be null or an empty string, but cannot be omitted.
-	- return values (map , cannot be null): Reserved for future developments, it is not used in the current version (an empty map should be used). It is the response to the request in map structure, where the key is the field name (string, cannot be null), the value is the field content. If there is no return value, the map is empty. The field contents are represented with the MessagePack type corresponding to the field type and not as a string (ie. int type field content as int), according to the [[Message field descriptors]]. The field content can be NULL.
+	- return values (map , cannot be null): Reserved for future developments, it is not used in the current version (an empty map should be used). It is the response to the request in map structure, where the key is the field name (string, cannot be null), the value is the field content. If there is no return value, the map is empty. The field contents are represented with the MessagePack type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors). The field content can be NULL.
 
 The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
 
@@ -576,11 +576,11 @@ Where:
 - Number of filtered hits (long, cannot be null): This many records have been filtered from the original result by the lists. The explanation can be found below.
 - „There are more pages” (boolean, cannot be null): Its value is true if the result has not fitted into this page, meaning that there are more records. The additional pages can be queried with the Data Type: 12, „get next query page” data message.
 - Query context descriptor (block, cannot be null): Query status descriptor for querying the next pages. If the result has not fitted into this page, the additional pages can be queried with the Data Type: 12, „get next query page” data message. Other GDS Nodes can only continue the query if this descriptor is included in the request. For its description, see: Query Context descriptor. When querying master data, this block is empty.
-- The description of result fields (block, cannot be null): It contains further blocks, the items of which describe a field according to the Message field descriptors (name, type, content) subsection:
+- The description of result fields (block, cannot be null): It contains further blocks, the items of which describe a field according to the [Message field descriptors](#Message-field-descriptors):
 	- Fieldname (string, cannot be null): The name of the field.
-	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: Message field descriptors (name, type, content).
+	- FieldType (string, cannot be null): The field value in the result is represented in such base type (string). For the list of valid types, see: [Message field descriptors](#Message-field-descriptors).
 	- MimeType (string, cannot be null): a free textual mime/type descriptor. If the mime/type is not set, an empty string is present.
-- Record hits (block, cannot be null): The field values of the query result in the sort order. If there is no hit, the block is empty. Within the block, the first embedded block describes the first record, the second embedded block describes the second record and so on. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter. SELECT rights (RIGHTS) and rules (RULES) (and lists) can further filter the query result.
+- Record hits (block, cannot be null): The field values of the query result in the sort order. If there is no hit, the block is empty. Within the block, the first embedded block describes the first record, the second embedded block describes the second record and so on. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors). SELECT rights (RIGHTS) and rules (RULES) (and lists) can further filter the query result.
 
 ### Query Context descriptor
 
@@ -623,7 +623,7 @@ Where:
 - Consistency type (string): For the description, see: Consistency types.
 - Bucket id (string): The bucket id of the last record sent in the page.
 - The descriptor of the GDS Node serving the request (block): It has two items, which are the cluster name (string) and the GDS Node name (string) respectively.
-- The field values (included in the sorting condition) of the last record sent in the page (block): Contains the field values, the order of which corresponds to the field order within the ORDER BY clause. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the Message field descriptors (name, type, content) chapter.
+- The field values (included in the sorting condition) of the last record sent in the page (block): Contains the field values, the order of which corresponds to the field order within the ORDER BY clause. The items are represented with the MessagePack data type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors).
 - The GDS has not sent data from these partitions yet (block): The list of partitions in a block, where the type of the items within the block is string. The partitions that are not listed here are no longer to be queried (or were not needed to be queried in the first place). This data is important if the GDS no longer has the scroll id, for which it stores the remainder of the previous query in the cache. Of course, the GDS also retains (in addition to what partitions it has not yet received from) the identifiers of the specific partitions from which it has to read data and add this to the cache. Partitions from which data need to be read by the GDS (if it has the scroll id) constitute a subgroup of the partitions that it has not yet received data from. This information is sent by the GDS in context data. If it has no items, it is an empty block.
 
 ## Next Query Page [12]
@@ -647,9 +647,7 @@ Where:
 	- 0 érték esetén a GDS rendszer időtúllépési értékét használja.
 	- A timeout érték felső korlátja a GDS rendszerben meghatározott időtúllépési érték. Ha a felhasználó attól nagyobb értéket ad meg, akkor a GDS időtúllépés lesz érvényben.
 
-## Appendix
-
-### Message field descriptors
+## Message field descriptors
 
 Messages may also contain field contents of GDS tables. 
 Due to the compact format, field contents are not stored in the MessagePack message as a string, but according to the type of the field (eg. boolean, integer, etc.). 
