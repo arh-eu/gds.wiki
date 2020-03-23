@@ -8,7 +8,7 @@ However, ACK messages are all similar, so they can be described generally - read
 
 There are 12 types of message data types:
 
-- [Start Connection [Data Type 0]](#Start-Connection-\[Data-Type-0\])
+- [Start Connection (Data Type 0)](#Start-Connection-(Data-Type-0))
 - [Start Connection ACK [Data Type 1]](#[Start-Connection-ACK-[Data-Type-1]])
 - [Event [Data Type 2]](#[Event-[Data-Type-2]])
 - [Event ACK [Data Type 3]](#[Event-ACK-[Data-Type-3]])
@@ -22,7 +22,7 @@ There are 12 types of message data types:
 - [Query Request ACK [Data Type 11]](#[Query-Request-ACK-[Data-Type-11]])
 - [Next Query Page [Data Type 12]](#[Next-Query-Page-[Data-Type-12]])
 
-## Start Connection [Data Type 0]
+## Start Connection (Data Type 0)
 
 The message is for initiating connection.
 
