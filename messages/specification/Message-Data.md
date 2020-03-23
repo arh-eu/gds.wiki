@@ -59,7 +59,7 @@ Where:
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
-In case of a 200 (OK) global response, the acknowledgement "ack type data" object is the same as the data part of the [Start Connection](##Start Connection) data. 
+In case of a 200 (OK) global response, the acknowledgement "ack type data" object is the same as the data part of the [Start Connection](#Start-Connection---Data-Type-0) data. 
 In this case, the fields refer to the respondent.
 
 In case of a 401 (Unauthorized) response, the server specifies the problem with the client, and this is indicated in the ack data part in JSON map format, 
@@ -293,7 +293,7 @@ Where:
 - status (int, cannot be null): The sub-type belonging to the global status.
 - result (map, cannot be null): The description of the result.
 	- requestids (string, cannot be null): Contains the request message identifier(s).
-		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s request ([Attachment Request](##Attachment Request [Data Type 4])).
+		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s request ([Attachment Request](#Attachment-Request---Data-Type-4).
 		- GDS -> client direction*: Always present and not null. It contains all request identifiers with which the client requested the attachment.
 	- ownertable (string): The table name of the event record that owns the attachment.
 		- Client -> GDS direction*: Required and cannot be null.
@@ -302,7 +302,7 @@ Where:
 		- Client -> GDS direction*: Required and cannot be null.
 		- GDS -> client direction*: Always present in the message, even when the client has not demanded it.
 	- ownerids (string block): The identifier(s) of the event(s) owning the attachment.
-		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s attachment request ([Attachment Request](##Attachment Request [Data Type 4])).
+		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s attachment request ([Attachment Request](#Attachment-Request---Data-Type-4).
 		- GDS -> client direction*: Always present and not null. It always has at least one item, which is the ownerid of the request that has triggered the acknowledgement. 
 		It may only have more items if the client has already asked for the same attachment with different ownerids.
 	- meta (string): The meta descriptor of the attachment in JSON form. Note: it may contain the mime/type regarding the attachment.
@@ -326,7 +326,7 @@ Where:
 		- GDS -> client direction: Only included in the message if the client has demanded it. If not, this key is either missing from the message or its value is null.
 	- attachment (byte[]):The attachment in binary format. Attachments cannot be of null value, but can be empty blocks. If it is included in the message with null value, it means that the attachment is not included.
 		- Client -> GDS direction:
-			- When the key is not included in the message or is included but null, the client guarantees that it will send the [Attachment Response](##Attachment Response [Data Type 6]) data attachment response to the GDS, but at a later time(s). It is then the client’s responsibility to attempt to send the attachment response until it receives a positive [Attachment Response ACK](##Attachment Response ACK [Data Type 7]) data acknowledgement from the GDS. However, the GDS will only send a positive acknowledgement if it has successfully stored the attachment. The GDS can send an already exists response if the attachment is already stored.
+			- When the key is not included in the message or is included but null, the client guarantees that it will send the [Attachment Response](#Attachment-Response---Data-Type-6) data attachment response to the GDS, but at a later time(s). It is then the client’s responsibility to attempt to send the attachment response until it receives a positive [Attachment Response ACK](#Attachment-Response-ACK---Data-Type-7) data acknowledgement from the GDS. However, the GDS will only send a positive acknowledgement if it has successfully stored the attachment. The GDS can send an already exists response if the attachment is already stored.
 			- If the client wants to add an attachment, the key must be included and cannot be null. An empty (0 item) block indicates that the attachment cannot be generated (unrecoverably) by the source client and it will not even be able to send it later. Such an error can occur eg. if the mass storage on which the attachments were stored is not working properly. Filling ttl is required if the attachment is included.
 		- GDS -> client direction: Only included in the message if the client has demanded it in the request. If included, it cannot be null. An empty (0 item) block indicates that the attachment cannot be generated (unrecoverably) by the source client and it will not even be able to send it later.
 	- registered remained wait time (long, nullable): Only interpreted for the GDS -> client direction. It indicates how many milliseconds are left of the attachment obtainment time (according to the FOR UPDATE WAIT clause) if the request cannot be served yet (the attachment is not yet in the database). This value corresponds to the maximum obtainment time from the same user and for the same attachment request according to the request type group.
@@ -336,7 +336,7 @@ Where:
 ## Attachment Response - Data Type 6
 
 The message is an incoming response from a client, or the GDS’s response to a client’s request.
-A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Response ACK](##Attachment Response ACK [Data Type 5]) data response (to a GDS attachment request) indicating that it will send the attachment later.
+A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Response ACK](#Attachment-Response-ACK--Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later.
 
 The format of the response message’s data part is the following:
 
@@ -360,7 +360,7 @@ Where:
 
 - result: The description of the result.
 	- requestids (string): Contains the request message identifier(s).
-		- Client -> GDS direction*: Required and cannot be null. A block with one item, it contains the message identifier(request id) of the GDS’s request ([Attachment Request](##Attachment Request [Data Type 4])).
+		- Client -> GDS direction*: Required and cannot be null. A block with one item, it contains the message identifier(request id) of the GDS’s request ([Attachment Request](#Attachment-Request---Data-Type-4).
 		- GDS -> Client direction*: Always present and not null. It contains all request identifiers with which the client requested the attachment.
 	- ownertable (string): The table name of the event record that owns the attachment.
 		- Client -> GDS direction*: Required and cannot be null.
@@ -385,7 +385,6 @@ Where:
 		- GDS -> Client direction: Only included in the message if the client has demanded it in the request. If included, it cannot be null.
 
 ## Attachment Response ACK - Data Type 7
-
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -547,7 +546,7 @@ _For the general structure of acknowledgement messages, see: [[ACK Message Forma
     <number of filtered hits>*,
     <there are more pages true/false>*,
     [*//query context descriptor
-        <for its structure, see: [Query Context descriptor](#Query-context-descriptor)>
+
     ],
     [*//field descriptors
          ["fieldname_1", "fieldtype_1", "mimetype_1"],
