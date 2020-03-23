@@ -9,7 +9,7 @@ However, ACK messages are all similar, so they can be described generally - read
 There are 12 types of message data types:
 
 - [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
-- [Start Connection ACK - Data Type 0](#Start-Connection-ACK---Data-Type-0)
+- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1)
 - [Event - Data Type 2](#Event---Data-Type-2)
 - [Event - Data Type 3](#Event-ACK---Data-Type-3)
 - [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
@@ -211,7 +211,7 @@ Accordingly, 'a response for an operation' within the 'response ack data block t
 The structure contains well-separated types regarding operation results. The notification, the field descriptors, and the returning record values can optionally be omitted, but cannot be present as NULL values, only as empty strings - "" - or as empty arrays - [] - if we wish to assign them as placeholders. If the field descriptors is empty, then returning record values is also empty because the field names are required for the result.
 In case of attachments, the GDS never sends results (returning record values)!
 
-## Attachment Reqest - Data Type 4
+## Attachment Request - Data Type 4
 
 The message is for requesting an attachment which is mainly about querying a binary content.
 
@@ -495,7 +495,7 @@ Where:
 
 The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
 
-## Query Reqest - Data Type 10
+## Query Request - Data Type 10
 
 Query requests are used as the main "I want to `SELECT` records!" messages.
 
