@@ -8,19 +8,31 @@ However, ACK messages are all similar, so they can be described generally - read
 
 There are 12 types of message data types:
 
-- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
-- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1)
-- [Event - Data Type 2](#Event---Data-Type-2)
-- [Event - Data Type 3](#Event-ACK---Data-Type-3)
-- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
-- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5)
-- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6)
-- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7)
-- [Event Document - Data Type 8](#Event-Document---Data-Type-8)
-- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9)
-- [Query Request - Data Type 10](#Query-Request---Data-Type-10)
-- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11)
-- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12)
+- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0): A message for initiating connection.
+
+- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1): An acknowledgement message for initiating a connection.
+
+- [Event - Data Type 2](#Event---Data-Type-2): The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records.
+
+- [Event - Data Type 3](#Event-ACK---Data-Type-3): An acknowledgement message for the event store or modification message.
+
+- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4): The message is for requesting an attachment which is mainly about querying a binary content.
+
+- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5): The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it.
+
+- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6): The message is an incoming response from a client, or the GDS’s response to a client’s request.A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later.
+
+- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7): Positive or negative acknowledgement response to a [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6) data message.
+
+- [Event Document - Data Type 8](#Event-Document---Data-Type-8): Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages.
+
+- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9): An acknowledgement message for the event document message.
+
+- [Query Request - Data Type 10](#Query-Request---Data-Type-10): A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data message.
+
+- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11): The response to the [Query Request - Data Type 10](#Query-Request---Data-Type-10) data or the[Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data request, which contains a single page of result records (if successful).
+
+- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12): If the query results contains multiple pages, the client must use this package to query the next page.
 
 ## Start Connection - Data Type 0
 
