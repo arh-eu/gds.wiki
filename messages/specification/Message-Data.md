@@ -43,13 +43,13 @@ There are 12 types of message data types:
         - GDS -> Client
 
 - [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6)
-    - _The message is an incoming response from a client, or the GDS’s response to a client’s request.A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later._
+    - _The message is an incoming response from a client, or the GDS’s response to a client’s request. A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later._
     - Direction
         - Clinet -> GDS
         - GDS -> Client
 
 - [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7)
-    - _Positive or negative acknowledgement response to an [Attachment Response](#Attachment-Response---Data-Type-6) data message._
+    - _Positive or negative acknowledgement response to an [Attachment Response](#Attachment-Response---Data-Type-6)._
     - Direction
         - Clinet -> GDS
         - GDS -> Client
@@ -61,23 +61,23 @@ There are 12 types of message data types:
         - GDS -> Client
 
 - [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9)
-    - _An acknowledgement message for a n[Event Document](#Event-Document---Data-Type-8)._
+    - _An acknowledgement message for an [Event Document](#Event-Document---Data-Type-8)._
     - Direction
         - Clinet -> GDS
         - GDS -> Client
 
 - [Query Request - Data Type 10](#Query-Request---Data-Type-10)
-    - _A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message._
+    - _A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) message._
     - Direction
         - Clinet -> GDS
 
 - [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11)
-    - _The response to the [Query Request](#Query-Request---Data-Type-10) data or the [Next Query Page](#Next-Query-Page---Data-Type-12) data request, which contains a single page of result records (if successful)._
+    - _The response to the [Query Request](#Query-Request---Data-Type-10) or the [Next Query Page](#Next-Query-Page---Data-Type-12), which contains a single page of result records (if successful)._
     - Direction
         - GDS -> Client
 
 - [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12)
-    - _If the query results contains multiple pages, the client must use this package to query the next page._
+    - _If the query results contains multiple pages, the client must use this message to query the next page._
     - Direction
         - Clinet -> GDS
 
