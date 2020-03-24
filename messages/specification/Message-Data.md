@@ -8,31 +8,78 @@ However, ACK messages are all similar, so they can be described generally - read
 
 There are 12 types of message data types:
 
-- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0): A message for initiating connection.
+- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
+    - _A message for initiating connection._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1): An acknowledgement message for initiating a connection.
+- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1)
+    - _An acknowledgement message for a [Start Connection](#Start-Connection---Data-Type-0)._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Event - Data Type 2](#Event---Data-Type-2): The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records.
+- [Event - Data Type 2](#Event---Data-Type-2)
+    - _The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records._
+    - Direction
+        - Clinet -> GDS
 
-- [Event - Data Type 3](#Event-ACK---Data-Type-3): An acknowledgement message for the event store or modification message.
+- [Event - Data Type 3](#Event-ACK---Data-Type-3)
+    - _An acknowledgement message for an [Event](#Event---Data-Type-2)._
+    - Direction
+        - GDS -> Client
 
-- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4): The message is for requesting an attachment which is mainly about querying a binary content.
+- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
+    - _The message is for requesting an attachment which is mainly about querying a binary content._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5): The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it.
+- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5)
+    - _An acknowledgement message for an [Attachment Request](#Attachment-Request---Data-Type-4). The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6): The message is an incoming response from a client, or the GDS’s response to a client’s request.A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later.
+- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6)
+    - _The message is an incoming response from a client, or the GDS’s response to a client’s request.A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7): Positive or negative acknowledgement response to a [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6) data message.
+- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7)
+    - _Positive or negative acknowledgement response to an [Attachment Response](#Attachment-Response---Data-Type-6) data message._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Event Document - Data Type 8](#Event-Document---Data-Type-8): Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages.
+- [Event Document - Data Type 8](#Event-Document---Data-Type-8)
+    - _Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9): An acknowledgement message for the event document message.
+- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9)
+    - _An acknowledgement message for a n[Event Document](#Event-Document---Data-Type-8)._
+    - Direction
+        - Clinet -> GDS
+        - GDS -> Client
 
-- [Query Request - Data Type 10](#Query-Request---Data-Type-10): A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data message.
+- [Query Request - Data Type 10](#Query-Request---Data-Type-10)
+    - _A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message._
+    - Direction
+        - Clinet -> GDS
 
-- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11): The response to the [Query Request - Data Type 10](#Query-Request---Data-Type-10) data or the[Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data request, which contains a single page of result records (if successful).
+- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11)
+    - _The response to the [Query Request](#Query-Request---Data-Type-10) data or the [Next Query Page](#Next-Query-Page---Data-Type-12) data request, which contains a single page of result records (if successful)._
+    - Direction
+        - GDS -> Client
 
-- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12): If the query results contains multiple pages, the client must use this package to query the next page.
+- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12)
+    - _If the query results contains multiple pages, the client must use this package to query the next page._
+    - Direction
+        - Clinet -> GDS
 
 ## Start Connection - Data Type 0
 
