@@ -4,5 +4,5 @@ GDS stands for _Globessey Data Server_ which provides scalable storage capacity 
 
 ## How do I communicate with it?
 
-Wth our SDKs, you can easily send messages without implementing them at a low level. So first see if the language you are using can be found in our [[SDK]] collection. If you can't find the right SDK, check the [[Specification]] for a low-level implementation.
+With our SDKs, you can easily send messages without implementing them at a low level. So first see if the language you are using can be found in our [[SDK]] collection. If you can't find the right SDK, check the [[Specification]] for a low-level implementation.
 
