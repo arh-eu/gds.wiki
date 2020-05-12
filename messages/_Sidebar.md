@@ -1,4 +1,0 @@
-* [[Home]]
-  * [[Messages]]
-	* [[Specification]]
-	* [[Libraries]]

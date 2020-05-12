@@ -1,3 +1,3 @@
-* [[Home]]
-* [[Messages]]
-* [[SQL support and restrictions]]
+* [[SDK]]
+* [[Specification]]
+* [[SQL-support-and-restrictions]]
