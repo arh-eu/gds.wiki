@@ -8,35 +8,85 @@ However, ACK messages are all similar, so they can be described generally - read
 
 There are 12 types of message data types:
 
-- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0): A message for initiating connection.
+- [Start Connection - Data Type 0](#Start-Connection---Data-Type-0)
+    - _A message for initiating connection._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1): An acknowledgement message for initiating a connection.
+- [Start Connection ACK - Data Type 1](#Start-Connection-ACK---Data-Type-1)
+    - _An acknowledgement message for a [Start Connection](#Start-Connection---Data-Type-0)._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Event - Data Type 2](#Event---Data-Type-2): The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records.
+- [Event - Data Type 2](#Event---Data-Type-2)
+    - _The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records._
+    - _Direction_
+        - _Client -> GDS_
 
-- [Event - Data Type 3](#Event-ACK---Data-Type-3): An acknowledgement message for the event store or modification message.
+- [Event - Data Type 3](#Event-ACK---Data-Type-3)
+    - _An acknowledgement message for an [Event](#Event---Data-Type-2)._
+    - _Direction_
+        - _GDS -> Client_
 
-- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4): The message is for requesting an attachment which is mainly about querying a binary content.
+- [Attachment Request - Data Type 4](#Attachment-Request---Data-Type-4)
+    - _The message is for requesting an attachment which is mainly about querying a binary content._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5): The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it.
+- [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5)
+    - _An acknowledgement message for an [Attachment Request](#Attachment-Request---Data-Type-4). The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6): The message is an incoming response from a client, or the GDS’s response to a client’s request.A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK - Data Type 5](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later.
+- [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6)
+    - _The message is an incoming response from a client, or the GDS’s response to a client’s request. A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7): Positive or negative acknowledgement response to a [Attachment Response - Data Type 6](#Attachment-Response---Data-Type-6) data message.
+- [Attachment Response ACK - Data Type 7](#Attachment-Response-ACK---Data-Type-7)
+    - _Positive or negative acknowledgement response to an [Attachment Response](#Attachment-Response---Data-Type-6)._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Event Document - Data Type 8](#Event-Document---Data-Type-8): Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages.
+- [Event Document - Data Type 8](#Event-Document---Data-Type-8)
+    - _Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages._
+    - Direction
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9): An acknowledgement message for the event document message.
+- [Event Document ACK - Data Type 9](#Event-Document-ACK---Data-Type-9)
+    - _An acknowledgement message for an [Event Document](#Event-Document---Data-Type-8)._
+    - _Direction_
+        - _Client -> GDS_
+        - _GDS -> Client_
 
-- [Query Request - Data Type 10](#Query-Request---Data-Type-10): A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data message.
+- [Query Request - Data Type 10](#Query-Request---Data-Type-10)
+    - _A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) message._
+    - _Direction_
+        - _Client -> GDS_
 
-- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11): The response to the [Query Request - Data Type 10](#Query-Request---Data-Type-10) data or the[Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12) data request, which contains a single page of result records (if successful).
+- [Query Request ACK - Data Type 11](#Query-Request-ACK---Data-Type-11)
+    - _The response to the [Query Request](#Query-Request---Data-Type-10) or the [Next Query Page](#Next-Query-Page---Data-Type-12), which contains a single page of result records (if successful)._
+    - _Direction_
+        - _GDS -> Client_
 
-- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12): If the query results contains multiple pages, the client must use this package to query the next page.
+- [Next Query Page - Data Type 12](#Next-Query-Page---Data-Type-12)
+    - _If the query results contains multiple pages, the client must use this message to query the next page._
+    - _Direction_
+        - _Client -> GDS_
 
 ## Start Connection - Data Type 0
 
-The message is for initiating connection.
+- _A message for initiating connection._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 The format of the message’s data part is the following:
 
@@ -68,6 +118,11 @@ Where:
 
 
 ## Start Connection ACK - Data Type 1
+
+- _An acknowledgement message for a [Start Connection](#Start-Connection---Data-Type-0)._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -103,10 +158,11 @@ Where:
 
 ## Event - Data Type 2
 
-The message is used to store or modify events.
+- _The message is used to store or modify events. Attachments may also be included in the message, but only those that are linked (based on the identifier) to the record (to be stored or modified) field value. However, an attachment cannot be overwritten, only new ones can be added to the records._
+- _Direction_
+    - _Client -> GDS_
 
 The format of the message’s data part is the following:
-
 
 ```js
 [
@@ -149,6 +205,10 @@ Where:
 
 
 ## Event ACK - Data Type 3
+
+- _An acknowledgement message for an [Event](#Event---Data-Type-2)._
+- _Direction_
+    - _GDS -> Client_
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -225,7 +285,10 @@ In case of attachments, the GDS never sends results (returning record values)!
 
 ## Attachment Request - Data Type 4
 
-The message is for requesting an attachment which is mainly about querying a binary content.
+- _The message is for requesting an attachment which is mainly about querying a binary content._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 The SELECT command in string format alone is the data part, which is a required field (cannot be null). The SELECT command and its items are in a bound form:
 
@@ -249,9 +312,8 @@ Where:
 - column_name: The field that belongs to the attachments. Any combination of fields can be used (eg. „id, data”), which correspond to the following field contents:
 	- id: The unique identifier of the attachment, the type of its returned value in the response is string. It is always present in the GDS’s response, thus it doesn’t have to be specified separately.
 	- meta: The meta descriptor of the attachment, the type of its returned value in the response is string (JSON).
-	- ownerid: The identifier of the event record. In the response, the type of its returned value is string array, because when a client requests from GDS, it can ask for the same attachment with the same connection identifier (connection hash), but with a different request id, and with a different record identifier. It is always present in the GDS’s response, thus it doesn’t have to be specified separately. If the client responds to the GDS’s attachment request, it must specify in which event record the attachment belongs to.
-	- ownerid: The identifier of the event record. In the response, the type of its returned value is string array, because when a client requests from GDS, it can ask for the same attachment with the same connection identifier (connection hash), but with a different request id, and with a different record identifier. It is always present in the GDS’s response, thus it doesn’t have to be specified separately. If the client responds to the GDS’s attachment request, it must specify in which event record the attachment belongs to.
-	- data: The binary content, the type of its returned value in the response is byte array.
+	- ownerid: The identifier of the event record. In the response, the type of its returned value is string block, because when a client requests from GDS, it can ask for the same attachment with the same connection identifier (connection hash), but with a different request id, and with a different record identifier. It is always present in the GDS’s response, thus it doesn’t have to be specified separately. If the client responds to the GDS’s attachment request, it must specify in which event record the attachment belongs to.
+	- data: The binary content, the type of its returned value in the response is byte block.
 	- @ttl: The ttl value of the attachment, which is the retention time / time to live (from the time of creation) in milliseconds. Because it contains a special character, the field name should be put within quotation marks according to the SQL standard. The type of its returned value in the response is long. It is always present in the GDS’s response, thus it doesn’t have to be specified separately. Regarding ttl management, it is important to note that the expiration date determined by the ttl is not based on the creation time of the event or attachment, but the time of the storing.
 	- @to_valid: The retention time of the attachment in milliseconds based epoch timestamp form. Because it contains a special character, the field name should be put within quotation marks according to the SQL standard. The type of its returned value in the response is long.
 
@@ -278,6 +340,11 @@ FOR UPDATE WAIT 86400
 ```
 
 ## Attachment Request ACK - Data Type 5
+
+- _An acknowledgement message for an [Attachment Request](#Attachment-Request---Data-Type-4). The response acknowledgement acknowledges the receival of the request, it may also (optionally) contain the specific response to the request if the GDS or the source client can already fulfill it._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -306,11 +373,7 @@ Where:
 - status (int, cannot be null): The sub-type belonging to the global status.
 - result (map, cannot be null): The description of the result.
 	- requestids (string, cannot be null): Contains the request message identifier(s).
-<<<<<<< HEAD
-		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s ([Attachment Request](##Attachment Request [Data Type 4])).
-=======
 		- Client -> GDS direction*: Required. Always has one item, it contains the message identifier of the GDS’s request [Attachment Request](#Attachment-Request---Data-Type-4).
->>>>>>> fe27a9890e65679922c7f062de253354db9d2d26
 		- GDS -> client direction*: Always present and not null. It contains all request identifiers with which the client requested the attachment.
 	- ownertable (string): The table name of the event record that owns the attachment.
 		- Client -> GDS direction*: Required and cannot be null.
@@ -319,11 +382,7 @@ Where:
 		- Client -> GDS direction*: Required and cannot be null.
 		- GDS -> client direction*: Always present in the message, even when the client has not demanded it.
 	- ownerids (string block): The identifier(s) of the event(s) owning the attachment.
-<<<<<<< HEAD
-		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s ([Attachment Request](##Attachment Request [Data Type 4])).
-=======
 		- Client -> GDS direction*: Required and cannot be null. Always has one item, which is identical to the ownerid in the GDS’s attachment request [Attachment Request](#Attachment-Request---Data-Type-4).
->>>>>>> fe27a9890e65679922c7f062de253354db9d2d26
 		- GDS -> client direction*: Always present and not null. It always has at least one item, which is the ownerid of the request that has triggered the acknowledgement. 
 		It may only have more items if the client has already asked for the same attachment with different ownerids.
 	- meta (string): The meta descriptor of the attachment in JSON form. Note: it may contain the mime/type regarding the attachment.
@@ -356,8 +415,10 @@ Where:
 
 ## Attachment Response - Data Type 6
 
-The message is an incoming response from a client, or the GDS’s response to a client’s request.
-A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Response ACK](#Attachment-Response-ACK--Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later.
+- _The message is an incoming response from a client, or the GDS’s response to a client’s request. A client can send it in case of an orphan attachment, or if it has not included the attachment in the [Attachment Request ACK](#Attachment-Request-ACK---Data-Type-5) data response (to a GDS attachment request) indicating that it will send the attachment later._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 The format of the response message’s data part is the following:
 
@@ -407,6 +468,11 @@ Where:
 
 ## Attachment Response ACK - Data Type 7
 
+- _Positive or negative acknowledgement response to an [Attachment Response](#Attachment-Response---Data-Type-6)._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
+
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
 The data part in case of a 200 response:
@@ -438,6 +504,11 @@ Where:
 		- GDS -> client direction: only included in the message if the client has demanded it in the request. If included, it cannot be null.
 
 ## Event Document - Data Type 8
+
+- _Event sending message. Usually, the GDS sends it to clients, but clients can also send it to the GDS. The GDS sends each event in the message because it is for the client. Attachments are never included in such messages._
+- Direction
+    - _Client -> GDS_
+    - _GDS -> Client_
 
 The format of the message’s data part is the following:
 
@@ -479,6 +550,11 @@ Where:
 
 ## Event Document ACK - Data Type 9
 
+- _An acknowledgement message for an [Event Document](#Event-Document---Data-Type-8)._
+- _Direction_
+    - _Client -> GDS_
+    - _GDS -> Client_
+
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
 ```js
@@ -517,7 +593,9 @@ The structure contains well-separated types regarding an operation result. Filli
 
 ## Query Request - Data Type 10
 
-Query requests are used as the main "I want to `SELECT` records!" messages.
+- _A query request for a GDS user table. This message initiates the query. If absolute consistency doesn’t have to be used (so the result may consist of multiple pages), the additional pages should be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) message._
+- _Direction_
+    - _Client -> GDS_
 
 The data is an array, made up from 3 _or_ 5 elements:
 
@@ -533,7 +611,6 @@ The data is an array, made up from 3 _or_ 5 elements:
 `*` _means required, cannot be null_
 
 `**` _indicates fields that cannot be null but may be missing, and if one is specified, all must be present._
-
 
 Where:
 
@@ -558,6 +635,10 @@ Where:
 	- 1: SCROLL type query.
 
 ## Query Request ACK - Data Type 11
+
+- _The response to the [Query Request](#Query-Request---Data-Type-10) or the [Next Query Page](#Next-Query-Page---Data-Type-12), which contains a single page of result records (if successful)._
+- _Direction_
+    - _GDS -> Client_
 
 _For the general structure of acknowledgement messages, see: [[ACK Message Format]]._
 
@@ -648,7 +729,9 @@ Where:
 
 ## Next Query Page - Data Type 12
 
-If the query results contains multiple pages, the client must use this package to query the next page.
+- _If the query results contains multiple pages, the client must use this message to query the next page._
+- _Direction_
+    - _Client -> GDS_
 
 ```js
 [
