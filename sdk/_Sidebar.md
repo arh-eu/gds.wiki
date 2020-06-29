@@ -1,4 +1,5 @@
 * [[Home]]
 * [[SDK]]
 * [[Specification]]
+* [[System-queries]]
 * [[SQL-support-and-restrictions]]

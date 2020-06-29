@@ -2,4 +2,5 @@
 * [[SDK]]
 * [[Specification]]
 	* [[Messages]]
+* [[System-queries]]
 * [[SQL-support-and-restrictions]]

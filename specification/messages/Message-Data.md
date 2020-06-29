@@ -25,7 +25,7 @@ There are 12 types of message data types:
     - _Direction_
         - _Client -> GDS_
 
-- [Event - Data Type 3](#Event-ACK---Data-Type-3)
+- [Event ACK - Data Type 3](#Event-ACK---Data-Type-3)
     - _An acknowledgement message for an [Event](#Event---Data-Type-2)._
     - _Direction_
         - _GDS -> Client_
@@ -590,6 +590,8 @@ Where:
 	- return values (map , cannot be null): Reserved for future developments, it is not used in the current version (an empty map should be used). It is the response to the request in map structure, where the key is the field name (string, cannot be null), the value is the field content. If there is no return value, the map is empty. The field contents are represented with the MessagePack type corresponding to the field type and not as a string (ie. int type field content as int), according to the [Message field descriptors](#Message-field-descriptors). The field content can be NULL.
 
 The structure contains well-separated types regarding an operation result. Filling the notification or the result is not mandatory. For attachments, the GDS never sends results.
+
+You have to use this message type if you want to send [[System-queries]].
 
 ## Query Request - Data Type 10
 

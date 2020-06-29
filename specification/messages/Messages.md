@@ -15,7 +15,7 @@ Our examples will never show the _"MessagePack-ed"_ versions - as these cannot b
 
 ## Message structure
 
-Messages can be broke down to two big parts: _headers_ and _data_. Headers contain all information required to identify and process the requests properly, while the data contains the information itself.
+Messages can be broke down to two big parts: _headers_ and _data_. Headers contain all information required to identify and process the requests properly, while the data contains the information itself. While we usually refer to them as separate things, they are in the same message, which can be represented as an array. The first 10 elements are called the _header_, while the last element (which is usually an array itself) is the data.
 
 Both the received and sent messages by the GDS are in these formats.
 
