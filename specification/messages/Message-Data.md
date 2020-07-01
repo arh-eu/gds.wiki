@@ -616,7 +616,7 @@ The data is an array, made up from 3 _or_ 5 elements:
 
 Where:
 
-- SELECT string block (string, cannot be null): It can contain one SELECT operation with SQL syntax, supplemented with SELECT, FROM, WHERE and ORDER BY caluses (the latter two are optional). It is a restriction that it can only refer to one table, thus JOIN is not supported. Likewise, GROUP BY cannot be used. The following clauses are supported:
+- SELECT string block (string, cannot be null): It can contain one SELECT operation with SQL syntax, supplemented with SELECT, FROM, WHERE and ORDER BY clauses (the latter two are optional). It is a restriction that it can only refer to one table, thus JOIN is not supported. Likewise, GROUP BY cannot be used. The following clauses are supported:
 	- SELECT: field name or * can be used. Format: SELECT { field name [,field name [...]] | * }
 	- FROM: only one table can be added. Format: FROM { table name }
 	- WHERE: condition. Format: WHERE { condition }
