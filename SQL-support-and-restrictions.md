@@ -6,14 +6,34 @@ The _keywords_ in these operations are _case-insensitive_, meaning that `SELECT 
 
 Our examples will use these keywords in uppercase, so it's easier to read and separate keywords from fields and values.
 
+## Escaping and special characters
+
+Since special characters may have special meanings, users have to use _escaping_ in many cases. 
+
+System fields or system tables are using the _at_ symbol (`@`) as their prefix, which is usually not valid by the standard SQL as an identifier. Therefore users are required to use double quotes (`"`) on them. Example: `SELECT * FROM table WHERE "@timestamp" < 1234567890000`.
+
+The language users will use usually treats double quotes as keywords for String identifiers. This leads to escaping them by their default symbol, in many cases the backslash character (`\`).
+
+Example in Java:
+```java
+String query = "SELECT * FROM table WHERE \"@timestamp\" < 1234567890000";
+```
+
+Python (and many scripting languages) can use single and double quotes for string literals as well, therefore users can use them to avoid escaping:
+```python
+query = 'SELECT * FROM table WHERE "@timestamp" < 1234567890000'
+```
+
 ## Literals
-String literals in the expressions should be specified with single quotes: `SELECT * FROM table WHERE field='value'`
+String literals in the expressions should be specified with single quotes: `SELECT * FROM table WHERE field = 'value'`
 
 ## Table names
 
 Table names can be written as plain text. However, in some case (like system-queries) users have to use table names with special characters, which means it would be illegal in the SQL standard. It can also be the case if the field or table name stands for a reserved keyword in the SQL.
 
-Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbers_ or underscore (`_`), it should be "escaped" in double quotes: `SELECT * FROM "@special-table-name"`.
+Therefore, if the _field_ or _table_ name has anything besides _letters_, _numbers_ or underscore (`_`), it should be "used" in double quotes: `SELECT * FROM "@special-table-name"`.
+
+Most of the problems about a refused request comes from the wrong usage of single and double quotes. You might want to recheck your original query, as the expression `'@field' = 'value'` is parsed as (an always false) `String-String` relation instead of the (might) intended `Field-String` relation (which should be `"@field" = 'value'`) and vice versa.
 
 ## Arrays
 
