@@ -1,3 +1,23 @@
+ToC for easier navigation:
+
+- [Start Connection - Data Type 0](#start-connection---data-type-0)
+- [Start Connection ACK - Data Type 1](#start-connection-ack---data-type-1)
+- [Event - Data Type 2](#event---data-type-2)
+- [Event ACK - Data Type 3](#event-ack---data-type-3)
+- [Attachment Request - Data Type 4](#attachment-request---data-type-4)
+- [Attachment Request ACK - Data Type 5](#attachment-request-ack---data-type-5)
+- [Attachment Response - Data Type 6](#attachment-response---data-type-6)
+- [Attachment Response ACK - Data Type 7](#attachment-response-ack---data-type-7)
+- [Event Document - Data Type 8](#event-document---data-type-8)
+- [Event Document ACK - Data Type 9](#event-document-ack---data-type-9)
+- [Query Request - Data Type 10](#query-request---data-type-10)
+  * [QueryTypes explained](#querytypes-explained)
+- [Query Request ACK - Data Type 11](#query-request-ack---data-type-11)
+  * [Query Context descriptor](#query-context-descriptor)
+- [Next Query Page - Data Type 12](#next-query-page---data-type-12)
+- [Message field descriptors](#message-field-descriptors)
+- [Consistency types](#consistency-types)
+
 Once you have specified your header and filled in the required info, the only thing left is to create your data body (usually referred as _Message Data_).
 
 The Message Data can represented as a `JSON` object as well; just like how we represented our header.
