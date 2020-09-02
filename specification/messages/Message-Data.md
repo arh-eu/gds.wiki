@@ -640,7 +640,7 @@ Where:
 
 There are two different QueryTypes, `PAGE` and `SCROLL`. The main difference between them is how is the result created, and returned to the user.
 
-If you specify a `PAGE` type, it means that you will receive a total of `<QueryPageSize>` records (see its calculation above. For the rest of the explanation we will use the number 300 as it is the default value). As the GDS supports record filtering by lists, some results might be dropped by the rules. This means that from the total 300 rows let'say 100 will be filtered, leading to a page of 200 records. However, the user requested 300 per page, therefore additional records must be queried, until the page is full (or there are no more records left). This makes this type slower, as the GDS might have to query a lot internally to fill the page. This should be used by frontend applications.
+If you specify a `PAGE` type, it means that you will receive a total of `<QueryPageSize>` records (see its calculation above. For the rest of the explanation we will use the number 300 as it is the default value). As the GDS supports record filtering by lists, some results might be dropped by the rules. This means that from the total 300 rows let's say 100 will be filtered, leading to a page of 200 records. However, the user requested 300 per page, therefore additional records must be queried, until the page is full (or there are no more records left). This makes this type slower, as the GDS might have to query a lot internally to fill the page. This should be used by frontend applications.
 
 Specifying `SCROLL`, however, skips this internal querying, making the GDS query only once, then do the filtering and return the result. This is a lot faster, however on the receiving side the result might seem weird. Since the page is not filled to the total page size, it is possible that all the records get filtered, leaving the page empty, but since there are more records to be queried the `has_more_page` flag in the ACK message (see below) might be set to `true`. This should be used for backend applications or if you want to query everything from a table.
 
@@ -795,6 +795,9 @@ For block type data, there is no direct distinction between the field type of th
 
 The values should be treated case sensitive.
 
-- „PAGE”: Absolute consistency (one page consistency). Returns the result specified by the condition without any restrictions, but the result set must fit into one page (ie. it is an error when the result does not fit into one page).
-- „PAGES”: Consistent result over time (through pages). After the first successful result, if it is not possible to return all the results in a single page, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
-- „NONE”: Non-consistent query, duplicate records (none) may occur. If the result does not fit into a single page, an error message will be included in the response. After the first successful result, if it is not possible to return all the results in a single page, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+- „PAGE”: Absolute consistency (one page consistency). Returns the result specified by the condition, but the result set must fit into one page. This type runs on a consistent snapshot of the internal store. Therefore if the result cannot fit into one page it raises an error as the consistency between queries cannot be guaranteed (records might be modified).
+
+- „NONE”: Non-consistent query, without any restrictions. Since records can be updated between query requests, duplicate records (or records skipped) may occur between query pages. After the first successful result, if the result cannot fit into a single page, additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+
+- „PAGES”: Consistent result over time (through pages). Only records updated before the start of the query will be returned, leading to a partially consistent result. If records are modified between queries, they will not be present, but duplicates will not be returned. After the first successful result, if there are more pages available, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+
