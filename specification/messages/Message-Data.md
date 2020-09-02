@@ -11,12 +11,12 @@ ToC for easier navigation:
 - [Event Document - Data Type 8](#event-document---data-type-8)
 - [Event Document ACK - Data Type 9](#event-document-ack---data-type-9)
 - [Query Request - Data Type 10](#query-request---data-type-10)
+  * [Consistency types](#consistency-types)
   * [QueryTypes explained](#querytypes-explained)
 - [Query Request ACK - Data Type 11](#query-request-ack---data-type-11)
   * [Query Context descriptor](#query-context-descriptor)
 - [Next Query Page - Data Type 12](#next-query-page---data-type-12)
 - [Message field descriptors](#message-field-descriptors)
-- [Consistency types](#consistency-types)
 
 Once you have specified your header and filled in the required info, the only thing left is to create your data body (usually referred as _Message Data_).
 
@@ -655,6 +655,19 @@ Where:
 	- \<if not present>: PAGE type query.
 	- 0: PAGE type query.
 	- 1: SCROLL type query.
+	
+	
+### Consistency types
+
+The values should be treated case sensitive.
+
+- „PAGE”: Absolute consistency (one page consistency). Returns the result specified by the condition, but the result set must fit into one page. This type runs on a consistent snapshot of the internal store. Therefore if the result cannot fit into one page it raises an error as the consistency between queries cannot be guaranteed (records might be modified).
+
+- „NONE”: Non-consistent query, without any restrictions. Since records can be updated between query requests, duplicate records (or records skipped) may occur between query pages. After the first successful result, if the result cannot fit into a single page, additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+
+- „PAGES”: Consistent result over time (through pages). Only records updated before the start of the query will be returned, leading to a partially consistent result. If records are modified between queries, they will not be present, but duplicates will not be returned. After the first successful result, if there are more pages available, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
+
+
 
 ### QueryTypes explained
 
@@ -810,14 +823,3 @@ For block type data, there is no direct distinction between the field type of th
 | "BOOLEAN_ARRAY" | array            | ARRAY	             | BOOLEAN 	        |
 | "LONG_ARRAY"    | array            | ARRAY	             | LONG 	        |
 | "STRING_MAP"*	  | map              | MAP	                 | -	 	        |
-
-## Consistency types
-
-The values should be treated case sensitive.
-
-- „PAGE”: Absolute consistency (one page consistency). Returns the result specified by the condition, but the result set must fit into one page. This type runs on a consistent snapshot of the internal store. Therefore if the result cannot fit into one page it raises an error as the consistency between queries cannot be guaranteed (records might be modified).
-
-- „NONE”: Non-consistent query, without any restrictions. Since records can be updated between query requests, duplicate records (or records skipped) may occur between query pages. After the first successful result, if the result cannot fit into a single page, additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
-
-- „PAGES”: Consistent result over time (through pages). Only records updated before the start of the query will be returned, leading to a partially consistent result. If records are modified between queries, they will not be present, but duplicates will not be returned. After the first successful result, if there are more pages available, the additional pages can be queried with the [Next Query Page](#Next-Query-Page---Data-Type-12) data message.
-
