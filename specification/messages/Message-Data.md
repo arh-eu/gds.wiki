@@ -636,6 +636,14 @@ Where:
 	- 0: PAGE type query.
 	- 1: SCROLL type query.
 
+### QueryTypes explained
+
+There are two different QueryTypes, `PAGE` and `SCROLL`. The main difference between them is how is the result created, and returned to the user.
+
+If you specify a `PAGE` type, it means that you will receive a total of `<QueryPageSize>` records (see its calculation above. For the rest of the explanation we will use the number 300 as it is the default value). As the GDS supports record filtering by lists, some results might be dropped by the rules. This means that from the total 300 rows let'say 100 will be filtered, leading to a page of 200 records. However, the user requested 300 per page, therefore additional records must be queried, until the page is full (or there are no more records left). This makes this type slower, as the GDS might have to query a lot internally to fill the page. This should be used by frontend applications.
+
+Specifying `SCROLL`, however, skips this internal querying, making the GDS query only once, then do the filtering and return the result. This is a lot faster, however on the receiving side the result might seem weird. Since the page is not filled to the total page size, it is possible that all the records get filtered, leaving the page empty, but since there are more records to be queried the `has_more_page` flag in the ACK message (see below) might be set to `true`. This should be used for backend applications or if you want to query everything from a table.
+
 ## Query Request ACK - Data Type 11
 
 - _The response to the [Query Request](#Query-Request---Data-Type-10) or the [Next Query Page](#Next-Query-Page---Data-Type-12), which contains a single page of result records (if successful)._
