@@ -5,5 +5,6 @@
 		* [[Message Headers]]
 		* [[Message Data]]
 		* [[Global Status Codes for ACK messages]]
+* [[Function-support-in-SQL]]		
 * [[System-queries]]
 * [[SQL-support-and-restrictions]]
