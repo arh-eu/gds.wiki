@@ -15,5 +15,6 @@ If you know how to use it but want to query something about the system, check th
 		* [[Message Headers]]
 		* [[Message Data]]
 		* [[Global Status Codes for ACK messages]]
+* [[Function-support-in-SQL]]
 * [[System-queries]]
 * [[SQL-support-and-restrictions]]
