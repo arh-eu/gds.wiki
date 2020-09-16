@@ -124,7 +124,7 @@ The format of the message’s data part is the following:
 `*` _means required, cannot be null_
 
 `**` _The fragmentTransmissionUnit is required only if fragmentationSupported is true, otherwise it is not interpreted. 
-The password field is optional and can be null. The array contains the password field is also can be null. The only requirement is that if the array is present, it must contain one element (the password field but it can be null)._
+The password field is optional and can be null. The array contains the password field also can be null. The only requirement is that if the array is present, it must contain exactly one element (the password field, but its value can be null)._
 
 Where:
 
@@ -151,6 +151,8 @@ In this case, the fields refer to the respondent.
 
 In case of a 401 (Unauthorized) response, the server specifies the problem with the client, and this is indicated in the ack data part in JSON map format, 
 where the key is the error code, and the value is the description of the error. 
+
+Please keep in mind that until you receive (the GDS sends) your Connection ACK message any other message you send to the GDS will be ignored and might lead to dropping your connection (the GDS will not communicate with unauthenticated clients).
 
 The ack data object is as follows:
 
