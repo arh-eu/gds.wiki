@@ -816,12 +816,21 @@ For block type data, there is no direct distinction between the field type of th
 | "KEYWORD"	      | string           | STRING	             | KEYWORD 	        |
 | "TEXT"	      | string           | STRING	             | TEXT 	        |
 | "BOOLEAN"	      | boolean          | BOOLEAN	             | BOOLEAN 	        |
+| "DOUBLE"	      | number           | FLOAT (asDouble)	     | DOUBLE 	        |
 | "INTEGER"       | number           | INTEGER	             | INTEGER 	        |
 | "LONG"          | number           | INTEGER (asLong)	     | LONG 	        |
-| "DOUBLE"	      | number           | FLOAT (asDouble)	     | DOUBLE 	        |
 | "BINARY"*	 	  | array            | BINARY	             | BINARY 	        |
+| "GEO_POINT" 	  | string           | STRING	             | GEO_POINT        |
+| "GEO_SHAPE" 	  | string           | STRING	             | GEO_SHAPE        |
+| "DATE_TIME" 	  | string           | STRING	             | DATE_TIME        |
 | "KEYWORD_ARRAY" | array            | ARRAY	             | KEYWORD 	        |
 | "TEXT_ARRAY"	  | array            | ARRAY	             | TEXT 	        |
+| "DOUBLE_ARRAY"  | array            | ARRAY         	     | DOUBLE 	        |
 | "BOOLEAN_ARRAY" | array            | ARRAY	             | BOOLEAN 	        |
+| "INTEGER_ARRAY" | array            | ARRAY	             | INTEGER 	        |
 | "LONG_ARRAY"    | array            | ARRAY	             | LONG 	        |
+| "BINARY_ARRAY"  | array            | ARRAY	             | BINARY 	        |
+| "GEO_POINT_ARRAY" | array           | ARRAY	             | GEO_POINT        |
+| "GEO_SHAPE_ARRAY" | array           | ARRAY	             | GEO_SHAPE        |
+| "DATE_TIME_ARRAY" | array           | ARRAY	             | DATE_TIME        |
 | "STRING_MAP"*	  | map              | MAP	                 | -	 	        |
