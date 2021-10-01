@@ -27,7 +27,7 @@ For Status codes check [[Global Status Codes for ACK messages]].
 
 ## Example
 
-A complete, full message (describing a [[Query request]]) can be represented by the following:
+A complete, full message (describing a [[Query request|[Message-Data#query-request---data-type-10]]) can be represented by the following:
 
 ```js
 [

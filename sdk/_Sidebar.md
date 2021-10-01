@@ -1,6 +1,6 @@
 * [[Home]]
 * [[SDK]]
 * [[Specification]]
-* [[Function-support-in-SQL]]
+* [[Function support in SQL|Function-support-in-SQL]]
 * [[System-queries]]
-* [[SQL-support-and-restrictions]]
+* [[SQL support and restrictions|SQL-support-and-restrictions]]
