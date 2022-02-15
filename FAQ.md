@@ -15,7 +15,7 @@ It is always the **client** side that sends the first, `Start Connection (0)` ty
 
 ## What's the difference between the server and the client?
 
-The only difference is who initiates the (re)connection procedure (see above). Oonce it is usable, both the GDS and the app can send messages to each other.
+The only difference is who initiates the (re)connection procedure (see above). Once it is usable, both the GDS and the app can send messages to each other.
 
 ## What happens when the connection drops for any reason?
 
@@ -29,7 +29,7 @@ The connection message contains a field for `serve_on_the_same_connection` (*Sot
 
 If set to `false`, the app and the GDS can communicate and serve requests on any open connection between them regardless of which the original request was sent on.
 
-For example, if the app and the GDS has two active `WebSocket` connection (`A` and `B`), it is posssible that a request sent on `A` will be processed, but the response is sent on the `B` connection.
+For example, if the app and the GDS has two active `WebSocket` connection (`A` and `B`), it is possible that a request sent on `A` will be processed, but the response is sent on the `B` connection.
 
 If it is set to `true`, that means any response to the requests sent by the app **must be** served on that same `WebSocket` connection. Thus if the connection drops for any reason, even after reconnecting to the GDS no response will be sent, as the connections will differ. 
 
@@ -40,7 +40,7 @@ Limitations with `SotSC` flag set to `true`:
 
 ## Is the connection automatically closed after each request?
 
-**No.** Even though the `WebSocket` protocol is built upon `HTTP`, its main goal is to provide a two-way, continous communication channel between two parties. The connection is therefore open and alive as long as both the client and the GDS is available and responsive. Because of this, you should not close and recreate the connection after each message to avoid unnecessary network and communication resource usage.
+**No.** Even though the `WebSocket` protocol is built upon `HTTP`, its main goal is to provide a two-way, continuous communication channel between two parties. The connection is therefore open and alive as long as both the client and the GDS is available and responsive. Because of this, you should not close and recreate the connection after each message to avoid unnecessary network and communication resource usage.
 
 ## Ping-Pong messages
 
