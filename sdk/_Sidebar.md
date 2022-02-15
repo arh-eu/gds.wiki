@@ -1,4 +1,5 @@
 * [[Home]]
+* [[FAQ]]
 * [[SDK]]
 * [[Specification]]
 * [[Function support in SQL|Function-support-in-SQL]]
