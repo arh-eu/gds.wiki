@@ -17,10 +17,12 @@ The meaning and its alias is usually the same.
 |     401     |  global / partial |      Unauthorized        | Access denied. The user is not allowed to log in or the user found in the certification is not the same as the one found in the request. Alias: `UNAUTHORIZED` |
 |     403     |          partial  |      Forbidden           | The request is valid but its serving got denied. Alias: `FORBIDDEN` |
 |     404     |          global   | Request cannot be served | Necessary data to serve the request is missing from the system. Alias: `NOT_FOUND` |
+|     405     |          global   | Request cannot be served | The current operation is not supported by the GDS in this format. Alias: `METHOD_NOT_ALLOWED` |
 |     406     |          partial  |      Unexpected error    | Unexpected error happened which makes serving the request impossible - like syntax error in the query. Alias: `NOT_ACCEPTABLE` |
 |     408     |          global   |      Timeout             | The request could not be served because it exceeded the allowed time frame. Alias: `TIMEOUT` |
 |     409     |          partial  |      Version conflict    | Parts of the request could not be served because there was a version conflict. More information can be found in the data body part. Alias: `CONFLICT` |
 |     412     |          global   |      Request failure     | The request could not be served because some parts failed, therefore the request is considered unsuccessful. Alias: `PRECONDITION_FAILED` |
+|     417     |          global   |      Request failure     | The request could not be served because some parts failed, therefore the request is considered unsuccessful. Alias: `EXPECTATION_FAILED` |
 |     429     |          global   |      Too many requests   | The GDS cannot accept the request because it would exceed its limits. Alias: `TOO_MANY_REQUESTS` |
 |     500     |  local / partial  |    Internal server error | Unexpected, internal server error happened. More information about it can be read from the `global_exception` field. Alias: `INTERNAL_SERVER_ERROR` |
 |     509     |          global   | Bandwidth limit exceeded | The bandwidth was exceeded therefore the request could not be served. Alias: `BANDWIDTH_LIMIT_EXCEEDED` |
