@@ -2,6 +2,8 @@ Headers have to contain a total of 10 fields to be accepted by the GDS. The firs
 
 The Header fields are all _required_, but their value _might be_ null. It's important that the header is structured as an _array_, not as a _map_. The followings are only named here so its easier to refer to them (ie. `username` instead of _first element of the array_). This means, headers are represented as array objects in the MessagePack communication.
 
+#### &#x26A0; Please keep in mind that the `username` has to be registered in the GDS system by an administrator, with the proper input/output rights and rules defined. The `GDS` and the `Dashboard` apps use different authentication servers, therefore users registered only in one are not visible to the other and vice versa.
+
 The fields (in order) are:
 1. `username :: String` The username. Cannot be null.
 2. `messageID :: String` ID of the message to identify the request. Cannot be null.
