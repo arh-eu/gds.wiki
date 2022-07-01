@@ -25,7 +25,7 @@ If the client wants to establish it again, it should initiate the reconnection.
 
 The connection message contains a field for `serve_on_the_same_connection` (*SotSC*). If this is set to `false` (regardless of the connection mode), the app can receive push messages once connected to the GDS, and the GDS can receive them from the app.
 
-&#x26A0; The default value for the `SotSC` flag in the clients is `true`. If you are not receiving PUSH messages, please check if you have created your client with the flag set to `false` (in the builder/constructor).
+&#x26A0; The default value for the `SotSC` flag in the clients is `true`. If you are not receiving PUSH messages, please check if you have created your client with the flag set to `false` (in the builder/constructor). The ACKs you send to the PUSH messages **must** use the same message ID as the PUSH messages otherwise the GDS cannot make the connection between an ACK and the message it has sent previously.
 
 ## What else does the `SotSC` flag affect?
 
